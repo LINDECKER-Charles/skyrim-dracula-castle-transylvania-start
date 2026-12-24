@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TransylvaniaStart/TransylvaniaStart.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/visuals/GameAssets/GameAssets.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TransylvaniaStart.Tests/TransylvaniaStart.Tests.csproj" />
+  </Folder>
+</Solution>

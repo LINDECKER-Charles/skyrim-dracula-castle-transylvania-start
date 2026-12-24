@@ -1,0 +1,1 @@
+Requires Dracula's Castle v2b. Load after DraculasCastle.esp, and before a Solitude overhaul. New game, or a save where the castle was never visited. ESL plugin and three scripts, no asset.

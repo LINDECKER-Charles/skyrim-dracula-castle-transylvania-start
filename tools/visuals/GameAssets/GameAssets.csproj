@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>GameAssets</RootNamespace>
+    <PatcherSources>$(MSBuildThisFileDirectory)..\..\..\src\TransylvaniaStart\</PatcherSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Skyrim" />
+  </ItemGroup>
+  <!-- The patcher's own detection (MO2 instance, game folder, Dracula's Castle mod folder), compiled in unchanged:
+       GameAssets finds the game exactly as `TransylvaniaStart env` does. -->
+  <ItemGroup>
+    <Compile Include="$(PatcherSources)Setup\EnvironmentResolver.cs;$(PatcherSources)Setup\ResolvedEnvironment.cs;$(PatcherSources)Setup\DraculaModLocator.cs" LinkBase="Patcher\Setup" />
+    <Compile Include="$(PatcherSources)Mo2\Mo2Instance.cs;$(PatcherSources)Mo2\Mo2Profile.cs;$(PatcherSources)Mo2\QtIni.cs" LinkBase="Patcher\Mo2" />
+    <Compile Include="$(PatcherSources)Game\GameInstallation.cs" LinkBase="Patcher\Game" />
+    <Compile Include="$(PatcherSources)Workspace.cs;$(PatcherSources)SafeFs.cs;$(PatcherSources)AtomicFile.cs;$(PatcherSources)FileHash.cs;$(PatcherSources)PatcherException.cs;$(PatcherSources)Log.cs" LinkBase="Patcher" />
+  </ItemGroup>
+</Project>

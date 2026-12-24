@@ -1,0 +1,1 @@
+Dracula's Castle stands in Transylvania from the start instead of near Solitude. Make a spell tome at any forge (Daedra Heart, Ebony Ingot, Burned Books) to travel there and back. Every tower door, enemy and guard is set up there. No SKSE, ESL-flagged. Requires Dracula's Castle v2b.

@@ -1,0 +1,79 @@
+name: Bug report
+description: Something is missing or broken in Transylvania, or left near Solitude
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+    validations:
+      required: true
+  - type: input
+    id: castle-version
+    attributes:
+      label: Dracula's Castle version
+      description: Expected 2b.
+  - type: input
+    id: load-order
+    attributes:
+      label: Load order position
+      description: "Position of DraculasCastle.esp and DraculasCastleTransylvaniaStart.esp, and the plugins loaded after them (for example `0F DraculasCastle.esp`, `FE:012 DraculasCastleTransylvaniaStart.esp`)."
+    validations:
+      required: true
+  - type: dropdown
+    id: save
+    attributes:
+      label: Save
+      options:
+        - New game with the mod from the start
+        - Existing save, castle never visited
+        - Existing save, castle already visited
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game version
+      options:
+        - "1.5.97"
+        - 1.6.x (AE)
+        - 1.7.x
+        - Other
+  - type: dropdown
+    id: manager
+    attributes:
+      label: Mod manager
+      options:
+        - MO2
+        - Vortex
+        - Manual
+        - Other
+  - type: input
+    id: solitude
+    attributes:
+      label: Solitude overhaul, if any
+      description: Its plugin, and whether it loads after the two castle plugins.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Expected result, actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: log
+    attributes:
+      label: Papyrus log lines, if any
+      description: Lines mentioning `HO20_` or `DCT_` from `Papyrus.0.log` (needs `bEnableLogging=1` in `SkyrimCustom.ini`).
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I loaded DraculasCastleTransylvaniaStart.esp after DraculasCastle.esp
+        - label: The castle is not already moved to Transylvania by its lever in this save

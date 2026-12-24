@@ -48,8 +48,25 @@ detection), and `build` needs the Creation Kit's Papyrus compiler.
 
 [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, one coherent change per
 commit. The history is written in French, in the infinitive, lower case, without final period, 72 characters at most.
-The scope of each path is in [`CLAUDE.md`](../CLAUDE.md#commit). Branches: `type/short-kebab-description`, created from
-`main`, one subject per branch, merged by pull request. Dependabot's English subjects are an accepted exception.
+| Path | Scope |
+|---|---|
+| `src/TransylvaniaStart/Changes/`, `Geometry/` | `(chateau)` |
+| `src/Papyrus/` | `(scripts)` |
+| `src/TransylvaniaStart/Patching/`, `Papyrus/` | `(patch)` |
+| `src/TransylvaniaStart/Verification/` | `(verify)` |
+| `src/TransylvaniaStart/Mo2/`, `Game/`, `Setup/`, `Cli/` and the project root | `(env)` |
+| `src/TransylvaniaStart/Deployment/`, `Packaging/`, `release/` | `(release)` |
+| `tests/` | scope of the code tested |
+| `dist/` | `build(dist)` |
+| `README.md`, `README.fr.md` | `docs(readme)` |
+| `tools/visuals/`, `docs/images/` | `(images)` |
+| `docs/nexus/` | `docs(nexus)` |
+| `docs/`, `SECURITY.md`, `.github/*.md`, issue templates | `docs`, no scope |
+| `.github/workflows/`, `.github/dependabot.yml` | `ci`, no scope |
+| build files at the root, `.gitignore`, `.gitattributes` | `build` / `chore`, no scope |
+
+Branches: `type/short-kebab-description`, created from `main`, one subject per branch, merged by pull request.
+Dependabot's English subjects are an accepted exception.
 
 ## Releases
 

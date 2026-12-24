@@ -37,7 +37,8 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 3. Lisez-le, puis utilisez le pouvoir : vous arrivez à la porte d'entrée. Au château, il vous ramène là d'où vous
    veniez.
 
-Le pouvoir est refusé en combat. Le sort de téléportation que l'original donne après le boss final fonctionne toujours.
+Le pouvoir est refusé en combat. Le sort de téléportation que l'original donne après le boss final est
+inchangé.
 
 ## Installation
 
@@ -59,7 +60,8 @@ elle peut demander son propre patch.
 ## Limites
 
 - La quête de Leo et deux entrées du journal parlent encore du marais près de Solitude.
-- Un personnage ne franchit pas seul les portes de tours nouvellement reliées : les compagnons passent avec vous.
+- Les portes de tours nouvellement reliées n'ont pas de lien sur les navmeshes : un personnage ne trouve pas seul son
+  chemin au travers.
 - Prévu pour Dracula's Castle **v2b** uniquement. La génération échoue si les données diffèrent.
 
 Chaque modification, sa raison et son contrôle en jeu : [docs/DESIGN.md](docs/DESIGN.md) (en anglais).

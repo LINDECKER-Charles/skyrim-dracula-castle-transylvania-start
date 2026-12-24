@@ -35,7 +35,7 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 2. Make *Spell Tome: Passage to Transylvania*: 1 Daedra Heart, 1 Ebony Ingot, 2 Burned Books. No perk needed.
 3. Read it, then use the power: you arrive at the front door. Used at the castle, it takes you back to where you left.
 
-The power is refused in combat. The teleport spell that the original mod gives after the final boss still works.
+The power is refused in combat. The teleport spell that the original mod gives after the final boss is unchanged.
 
 ## Installation
 
@@ -56,7 +56,7 @@ may need its own patch.
 ## Limitations
 
 - Leo's quest and two journal entries still mention the marsh near Solitude.
-- An actor does not walk alone through the newly connected tower doors: followers come through with you.
+- The newly connected tower doors have no link on the navmeshes: an actor does not find its way through them alone.
 - Made for Dracula's Castle **v2b** only. The build fails if the data differs.
 
 Each change, its reason and its in-game check are in [docs/DESIGN.md](docs/DESIGN.md).

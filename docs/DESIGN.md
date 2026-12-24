@@ -45,8 +45,8 @@ formula reproduces, within about 80 units, the arrival points of the pairs the a
 
 A lesser power, without cost, refused in combat. Outside the castle, it drops a marker at the player's feet and travels
 to the front door in Transylvania. From the castle, inside or outside, it travels back to that marker, or to Solitude
-if the player never came through the passage. Fast travel is used so that followers come along, then `MoveTo` if the
-game refused it.
+if the player never came through the passage. The script calls `FastTravel`, which moves followers with the player, then
+`MoveTo` if the player is still in the same place.
 
 The recipe is listed at any forge while the player holds a burned book, until they hold the tome or know the power:
 1 Daedra Heart, 1 Ebony Ingot, 2 Burned Books. No perk is needed.
@@ -69,8 +69,7 @@ The teleport spell that the original mod gives after the Count's death is untouc
   plugin loaded after it can only restore them by shipping its own version, which would then override the Solitude
   overhaul it is meant to help. **Load the Solitude overhaul after both plugins**: its landscape and its navmeshes
   win. An overhaul flagged as a master (ESM) always loads earlier, and cannot win this way.
-- The newly wired doors have no door triangle on their navmesh. Followers come through with the player, but an actor
-  does not walk through those doors alone.
+- The newly wired doors have no door triangle on their navmesh: an actor does not find its way through them alone.
 - The painting that sends the player to a random place can still pick the spot above the Solitude site, as the original
   does once its castle has moved.
 

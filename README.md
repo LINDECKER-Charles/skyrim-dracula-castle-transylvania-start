@@ -17,7 +17,7 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 ## Features
 
 - **Nothing of the castle at Solitude**: no building, enemy, trigger or invisible wall, before or after the final boss.
-- **The whole castle works in Transylvania**: the original leaves 12 of the 15 outside doors there without destination.
+- **The whole castle is set up in Transylvania**: the original leaves 12 of the 15 outside doors there without destination.
   The bridges, their enemies, Leo Belmont and the castle guards are in place.
 - **A way in and out**: the tome teaches *Passage to Transylvania*, a lesser power without cost.
 - No SKSE needed. ESL-flagged plugin, three small scripts, no asset or script of the original mod.

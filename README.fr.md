@@ -16,7 +16,7 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 
 - **Plus rien du château à Solitude** : ni bâtiment, ni ennemi, ni déclencheur, ni mur invisible, avant comme après le
   boss final.
-- **Tout le château fonctionne en Transylvanie** : l'original y laisse 12 des 15 portes extérieures sans destination.
+- **Tout le château est installé en Transylvanie** : l'original y laisse 12 des 15 portes extérieures sans destination.
   Les ponts, leurs ennemis, Leo Belmont et les gardes du château sont en place.
 - **Un aller-retour** : le tome enseigne *Passage to Transylvania*, un pouvoir mineur gratuit.
 - Sans SKSE. Plugin flaggé ESL, trois petits scripts, aucun asset ni script du mod d'origine.

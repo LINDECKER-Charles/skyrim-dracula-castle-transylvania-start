@@ -155,7 +155,9 @@ jobs:
               for path in sorted(Path(folder).glob("*.zip")):
                   with zipfile.ZipFile(path) as archive:
                       archives[path.name] = {entry.filename: hashlib.sha256(archive.read(entry)).hexdigest()
-                                             for entry in archive.infolist()}
+                                             for entry in archive.infolist()
+                                             # The banner of the installer follows docs/images/ between two versions.
+                                             if not entry.filename.startswith("fomod/images/")}
               return archives
 
           built, released = contents(sys.argv[1]), contents(sys.argv[2])

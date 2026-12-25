@@ -15,12 +15,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "images"
 FRAMES = ROOT / "work" / "scenes" / "frames"
-MARK = FRAMES / "mark.png"
+EMBLEM = OUT / "emblem.png"
 FACE = Path("C:/Windows/Fonts/bahnschrift.ttf")  # shipped with Windows
 
 LIGHT, BOLD = "Light Condensed", "SemiBold Condensed"
 WHITE, GREY, INK = (238, 238, 232), (186, 190, 192), (8, 10, 12)
-CREAM, ROSE = (226, 214, 184), (240, 148, 128)  # the mark; second lines, rules and leaders, after the rose windows
+ROSE = (240, 148, 128)  # second lines, rules and leaders, after the rose windows
 NOTICE = "Rendered in Blender from the files of the game and of Dracula's Castle, not an in-game screenshot"
 MARGIN = 60
 
@@ -88,6 +88,16 @@ def wrap(text, face, width):
     return lines
 
 
+@cache
+def emblem(height):
+    """The emblem without its margins, reduced with premultiplied alpha: no dark edge."""
+    if not EMBLEM.exists():
+        raise FileNotFoundError(f"{EMBLEM} missing: render it (tools/visuals/emblem.py)")
+    with Image.open(EMBLEM) as image:
+        drawn = image.crop(image.getchannel("A").getbbox()).convert("RGBa")
+    return drawn.resize((round(drawn.width * height / drawn.height), height), Image.Resampling.LANCZOS).convert("RGBA")
+
+
 # ---------------------------------------------------------------- the canvas
 class Canvas:
     """A view on which shades, lines and text are laid."""
@@ -140,15 +150,13 @@ class Canvas:
         return total
 
     def mark(self, left, middle, height):
-        """The mark of the add-on, the bat drawn by mark.py. Returns its width."""
-        if not MARK.exists():
-            raise FileNotFoundError(f"{MARK} missing: draw it (python -I tools/visuals/mark.py)")
-        with Image.open(MARK) as bat:
-            bat = bat.resize((round(bat.width * height / bat.height), height), Image.Resampling.LANCZOS)
+        """The emblem over a soft dark halo. Returns its width."""
+        drawn, at = emblem(height), (round(left), round(middle - height / 2))
         mask = Image.new("L", self.size)
-        mask.paste(bat, (round(left), round(middle - height / 2)))
-        self._lay(mask, CREAM, height / 10)
-        return bat.width
+        mask.paste(drawn.getchannel("A"), at)
+        self.image.paste(INK, (0, 0, *self.size), mask.filter(ImageFilter.GaussianBlur(height / 11)))
+        self.image.paste(drawn, at, drawn)
+        return drawn.width
 
     def leader(self, points):
         """A line that ends in a dot."""
@@ -167,11 +175,11 @@ class Canvas:
 
     # ------------------------------------------------------------ what the images share
     def caption(self, title, line):
-        """The mark, a title and one line under it, bottom left."""
+        """The emblem, a title and one line under it, bottom left."""
         height = self.size[1]
         self.ground()
         self.shade([(0, 0), (0.7, 0), (1, 225)])
-        x = MARGIN + self.mark(MARGIN, height - 108, 74) + 28
+        x = MARGIN + self.mark(MARGIN, height - 108, 128) + 28
         self.text((x, height - 118), title, 60, style=BOLD, spacing=0.02)
         self.text((x, height - 66), line, 34, GREY)
 

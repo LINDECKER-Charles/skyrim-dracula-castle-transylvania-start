@@ -26,8 +26,8 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 ![Illustration : la côte de Solitude, avec Dracula's Castle seul puis avec cette extension.](docs/images/solitude.jpg)
 *Illustration : la côte de Solitude, avec Dracula's Castle seul puis avec cette extension.*
 
-![Illustration : le château en Transylvanie.](docs/images/castle.jpg)
-*Illustration : le château en Transylvanie.*
+![Illustration : les six ponts jusqu'au Comte, et ceux qui s'y tiennent.](docs/images/bridges.jpg)
+*Illustration : les six ponts jusqu'au Comte, et ceux qui s'y tiennent.*
 
 ## S'y rendre
 
@@ -42,6 +42,9 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 
 Le pouvoir est refusé en combat. Le sort de téléportation que l'original donne après le boss final est
 inchangé.
+
+![Illustration : Leo Belmont attend près de la porte d'entrée.](docs/images/leo.jpg)
+*Illustration : Leo Belmont attend près de la porte d'entrée.*
 
 ## Installation
 

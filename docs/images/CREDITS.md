@@ -12,15 +12,18 @@ contains none of these images.
 | File | Size | Content |
 |---|---|---|
 | `banner.jpg` | 1280x400 | the castle in Transylvania, title |
-| `nexus-cover.jpg` | 1920x1080 | the same view, title |
-| `nexus-header.jpg` | 1300x372 | the same view, no title |
+| `nexus-cover.jpg` | 1920x1080 | the castle and its mountains, title |
+| `nexus-header.jpg` | 1300x372 | the view of the banner, no title |
 | `castle.jpg` | 1920x1080 | the castle in its mountains |
 | `solitude.jpg` | 1920x1080 | the shore of Solitude with the castle of the original, and without it |
 | `steps.jpg` | 1920x1080 | the tome with its ingredients, the tome, the front door |
 | `tome.jpg` | 1920x1080 | the tome and its ingredients, laid on the table of the forge of Solitude for the picture |
+| `power.jpg` | 1920x1080 | the tome, and the text of the power, which the plugin holds, in a drawn frame |
 | `entrance.jpg` | 1920x1080 | the front door |
-| `bridges.jpg` | 1920x1080 | the towers and their bridges |
+| `leo.jpg` | 1920x1080 | Leo Belmont by the front door |
+| `bridges.jpg` | 1920x1080 | the towers, each bridge and its enemies |
 | `enemies.jpg` | 1920x1080 | two enemies in front of a tower door |
+| `count.jpg` | 1920x1080 | the Count's door and its two guards |
 
 **What differs from the game.** The renderer is Blender's Cycles, not the game's engine: light bounces, materials are
 approximated, and there are no particles, animated effects or weather. The night sky, the mist, the sea and some
@@ -62,15 +65,14 @@ requires and links the original; they will be changed or removed if ayrasci, or 
 | `Skyrim - Meshes*.bsa`, `Skyrim - Textures*.bsa`, `Skyrim - Animations.bsa`, `Dawnguard.bsa`, `HearthFires.bsa`, `Dragonborn.bsa` | the vanilla meshes, textures, skeletons and idle animations the castle's cells place |
 | `Skyrim.esm` and the other masters of `DraculasCastle.esp` | placed references, landscape |
 | `textures/sky/masser_full.dds` | the moon |
-| `interface/fonts_en.swf`: Futura Condensed and Futura Condensed Light | all the text |
-| `interface/exported/hudmenu_i2e2.dds` | glow line under the titles |
 
 Skyrim, The Elder Scrolls and Bethesda are trademarks of ZeniMax Media Inc. and its affiliates. This project is not
 affiliated with them, nor with Konami; none of their logos appears in any image.
 
-**Typefaces.** Futura Condensed and Futura Condensed Light are third-party typefaces embedded in the game's interface.
-The text is rasterized from the glyph outlines found in the game's font movies; no font file, outline or glyph data is
-stored in this repository.
+**Typeface.** The text is set in Bahnschrift, a font of Windows: no font file is stored in this repository.
+
+**Mark.** The bat is the silhouette of the one of Dracula's Castle, a resource by Mihail (Enemy Bats), computed from the
+installed mesh: the mesh is not stored in this repository.
 
 ## License
 

@@ -1,173 +1,237 @@
 """Drawing kit shared by the image modules of tools/visuals/images/.
 
-An image module lays a `Canvas` over a rendered view (images/_scene.py), draws shades and text in the game's typefaces
-on it, then returns it; build.py checks it, stamps it (`stamp`, when the module says STAMP = True) and writes it
-(`save`). Coordinates are output pixels. Text anchors: first letter l / m / r (left, centre, right of the ink), second
-s / m / t (baseline, middle of the capitals, top of the capitals). A character missing from a face is an error.
+A module opens a `Canvas` on a rendered view (`frame`), darkens it where text goes, writes on it and returns it; build.py
+checks it, stamps it and writes it (`save`). Coordinates are output pixels, except the points of `locate`, in game units.
+Text anchors: first letter l / m / r (left, centre, right), second s (baseline).
 """
 import hashlib
-import math
-from functools import cached_property
+import json
+from functools import cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
-
-import game as game_module
-import swf
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "images"
+FRAMES = ROOT / "work" / "scenes" / "frames"
+MARK = FRAMES / "mark.png"
+FACE = Path("C:/Windows/Fonts/bahnschrift.ttf")  # shipped with Windows
 
-BOLD, LIGHT = "Futura Condensed Bold", "Futura CondensedLight"  # typefaces of the interface
-WHITE, GREY, DARK = (236, 236, 232), (172, 174, 176), (8, 10, 12)
-NOTICE = "Rendered in Blender from the files of the game and of Dracula's Castle — not an in-game screenshot"
+LIGHT, BOLD = "Light Condensed", "SemiBold Condensed"
+WHITE, GREY, INK = (238, 238, 232), (186, 190, 192), (8, 10, 12)
+CREAM, ROSE = (226, 214, 184), (240, 148, 128)  # the mark; second lines, rules and leaders, after the rose windows
+NOTICE = "Rendered in Blender from the files of the game and of Dracula's Castle, not an in-game screenshot"
+MARGIN = 60
 
-class Sources:
-    """The documents an image quotes: a claim that is no longer written there stops the build."""
+
+class Documents:
+    """The texts an image quotes: a claim that is no longer written there stops the build."""
 
     def readme(self, text):
-        return self._quote("README.md", text)
+        self._quote("README.md", text)
 
     def design(self, text):
-        return self._quote("docs/DESIGN.md", text)
+        self._quote("docs/DESIGN.md", text)
 
     @staticmethod
     def _quote(path, text):
-        content = " ".join((game_module.ROOT / path).read_text(encoding="utf-8").split())
-        if text not in content:
+        if text not in " ".join((ROOT / path).read_text(encoding="utf-8").split()):
             raise ValueError(f"{text!r} not found in {path}")
-        return text
 
 
-class Assets:
-    """What `render(assets)` receives: the game files (`game`, from work/game-assets/) and the repository's documents (`src`)."""
-
-    def __init__(self, root=game_module.ASSETS):
-        self.root = Path(root)
-
-    @cached_property
-    def game(self):
-        return game_module.Game(self.root)
-
-    @cached_property
-    def src(self):
-        return Sources()
+# ---------------------------------------------------------------- the views
+@cache
+def shots():
+    places = json.loads((Path(__file__).parent / "shots.json").read_text(encoding="utf-8"))
+    return {shot["name"]: shot for place in places.values() for shot in place["shots"]}
 
 
-# ---------------------------------------------------------------- masks and backgrounds
-def darken(img, mask, colour=DARK):
-    """Lay `colour` over img through an L mask (255 = full colour)."""
-    img.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", img.size, colour[:3]).split(), mask)))
+def frame(shot, size, centring=(0.5, 0.5)):
+    """The rendered view `shot`, cropped and scaled to fill `size`."""
+    path = FRAMES / f"{shot}.png"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing: render it (python -I tools/visuals/scenes.py --only {shot})")
+    with Image.open(path) as view:
+        return ImageOps.fit(view.convert("RGB"), size, Image.Resampling.LANCZOS, centering=centring)
 
 
-def ramp(size, stops, horizontal):
-    """L mask interpolating (position 0..1, alpha 0..255) stops along one axis."""
-    w, h = size
-    n = w if horizontal else h
-    v = np.interp(np.linspace(0, 1, n), [p for p, _ in stops], [a for _, a in stops]).round().astype(np.uint8)
-    a = np.broadcast_to(v[None, :], (h, w)) if horizontal else np.broadcast_to(v[:, None], (h, w))
-    return Image.fromarray(np.ascontiguousarray(a), "L")
+def locate(shot, point):
+    """Where a point of the place (game units) falls on the whole view, in pixels of the view."""
+    view = shots()[shot]
+    eye, target = (np.array(view[key], float) for key in ("camera", "target"))
+    ahead = (target - eye) / np.linalg.norm(target - eye)
+    right = np.cross(ahead, (0, 0, 1))
+    right /= np.linalg.norm(right)
+    away = np.array(point, float) - eye
+    (width, height), (shift_x, shift_y) = view.get("size", (1920, 1080)), view.get("shift", (0, 0))
+    scale = view.get("lens", 24) / 36 / (away @ ahead)
+    return (width * (0.5 - shift_x + away @ right * scale), height / 2 + width * (shift_y - away @ np.cross(right, ahead) * scale))
 
 
-def vignette(size, strength=200, inner=0.55):
-    """L mask darkening the corners (0 in the middle)."""
-    w, h = size
-    ys, xs = np.mgrid[0:h, 0:w]
-    d = np.hypot((xs - w / 2) / (w / 2), (ys - h / 2) / (h / 2)) / math.sqrt(2)
-    a = np.clip((d - inner * 0.75) / (1 - inner * 0.75), 0, 1) ** 1.6 * strength
-    return Image.fromarray(a.round().astype(np.uint8), "L")
+# ---------------------------------------------------------------- text
+@cache
+def font(size, style=LIGHT):
+    face = ImageFont.truetype(str(FACE), size)
+    face.set_variation_by_name(style)
+    return face
+
+
+def wrap(text, face, width):
+    lines = [""]
+    for word in text.split():
+        longer = f"{lines[-1]} {word}".strip()
+        if lines[-1] and face.getlength(longer) > width:
+            lines.append(word)
+        else:
+            lines[-1] = longer
+    return lines
 
 
 # ---------------------------------------------------------------- the canvas
 class Canvas:
-    """Drawing on an RGBA image."""
+    """A view on which shades, lines and text are laid."""
 
-    def __init__(self, assets, img):
-        self.game, self.img = assets.game, img
+    def __init__(self, image):
+        self.image, self.size, self.grounded = image, image.size, False
 
-    def finish(self):
-        return self.img.convert("RGB")
-
-    def font(self, face):
-        return self.game.fonts[face]
-
-    def measure(self, s, size, font=LIGHT, tracking=0.0):
-        """Advance width of one line: glyph advances, kerning and tracking (fraction of the size)."""
-        f = self.font(font)
-        missing = sorted({ch for ch in s if ch not in f.glyphs})
-        if missing:
-            raise KeyError(f"font {font!r} has no glyph for {missing}")
-        k = size / f.em
-        width = sum(f.glyphs[ch][1] * k + tracking * size for ch in s)
-        width += sum(f.kerning.get((a, b), 0) * k for a, b in zip(s, s[1:]))
-        return width - (tracking * size if s else 0)
-
-    def cap_height(self, size, font=LIGHT):
-        return self.font(font).cap_height * size / self.font(font).em
-
-    def text(self, xy, s, size, fill, font=LIGHT, anchor="ls", tracking=0.0, halo=None, upper=False):
-        """Draw one line; returns its ink width. halo: (RGBA colour, radius px) behind the letters."""
-        s = s.upper() if upper else s
-        f = self.font(font)
-        mask, base = swf.text_mask(f, s, size, tracking)
-        bbox = mask.getbbox()
-        if bbox is None:
-            return 0
-        ink_w = bbox[2] - bbox[0]
-        x, y = xy
-        x -= bbox[0] + {"l": 0, "m": ink_w / 2, "r": ink_w}[anchor[0]]
-        cap = self.cap_height(size, font)
-        y -= base - {"s": 0, "m": cap / 2, "t": cap}[anchor[1]]
-        pos = (round(x), round(y))
+    def _lay(self, mask, colour, halo=0.0):
+        """Fills `mask` with a colour, over a soft dark halo of that radius."""
         if halo:
-            colour, r = halo
-            spread = mask.filter(ImageFilter.MaxFilter(2 * math.ceil(r / 2) + 1)).filter(ImageFilter.GaussianBlur(r / 2))
-            self._fill(spread, colour, pos)
-        self._fill(mask, fill, pos)
-        return ink_w
+            self.image.paste(INK, (0, 0, *self.size), mask.filter(ImageFilter.GaussianBlur(halo)))
+        self.image.paste(colour, (0, 0, *self.size), mask)
 
-    def _fill(self, mask, colour, pos):
-        layer = Image.new("RGBA", mask.size, tuple(colour[:3]) + (255,))
-        alpha = mask if len(colour) == 3 else mask.point(lambda v: v * colour[3] // 255)
-        layer.putalpha(alpha)
-        self.img.alpha_composite(layer, (max(pos[0], 0), max(pos[1], 0)), (max(-pos[0], 0), max(-pos[1], 0)))
+    def _drawn(self, draw, box, scale=4):
+        """What `draw(pen, scale)` paints in a box, drawn large then reduced: PIL does not smooth its lines."""
+        left, top, right, bottom = map(round, box)
+        large = Image.new("L", ((right - left) * scale, (bottom - top) * scale))
+        draw(ImageDraw.Draw(large), scale)
+        mask = Image.new("L", self.size)
+        mask.paste(large.resize((right - left, bottom - top), Image.Resampling.LANCZOS), (left, top))
+        return mask
 
-    def fit(self, s, width, size, font=LIGHT, tracking=0.0, minimum=8.0):
-        """Largest size <= `size` (0.5 px steps) at which `s` fits `width`; an error below `minimum`."""
-        while self.measure(s, size, font, tracking) > width:
-            size -= 0.5
-            if size < minimum:
-                raise ValueError(f"{s!r} does not fit {width} px at {minimum} px or more")
-        return size
+    def shade(self, stops, horizontal=False):
+        """Darkens along one axis: (position 0..1, strength 0..255) stops."""
+        width, height = self.size
+        length = width if horizontal else height
+        line = np.interp(np.linspace(0, 1, length), *zip(*stops)).round().astype(np.uint8)
+        mask = np.broadcast_to(line[None, :] if horizontal else line[:, None], (height, width))
+        self.image.paste(INK, (0, 0, *self.size), Image.fromarray(np.ascontiguousarray(mask)))
 
-    def glow_rule(self, cx, y, width, height=26):
-        """The HUD's notification glow line (hudmenu_i2e2.dds), stretched and centred on cx."""
-        line = self.game.glow_line.resize((round(width), round(height)), Image.Resampling.BICUBIC)
-        self.img.alpha_composite(line, (round(cx - width / 2), round(y - height / 2)))
+    def ground(self):
+        """Darkens the lower edge, once, for the notice that every image carries."""
+        if not self.grounded:
+            self.shade([(0, 0), (0.92, 0), (1, 170)])
+            self.grounded = True
 
-    def shade(self, mask, colour=DARK):
-        """darken() on this canvas."""
-        darken(self.img, mask, colour)
+    def text(self, at, words, size, colour=WHITE, style=LIGHT, anchor="l", spacing=0.0):
+        """One line, its letters `spacing` ems apart. Returns its width."""
+        face, (x, y) = font(size, style), at
+        parts = list(words) if spacing else [words]
+        widths = [face.getlength(part) + size * spacing for part in parts]
+        total = sum(widths) - size * spacing
+        x -= {"l": 0, "m": total / 2, "r": total}[anchor]
+        mask = Image.new("L", self.size)
+        pen = ImageDraw.Draw(mask)
+        for part, width in zip(parts, widths):
+            pen.text((x, y), part, 255, face, anchor="ls")
+            x += width
+        self._lay(mask, colour, max(2, size / 9))
+        return total
+
+    def mark(self, left, middle, height):
+        """The mark of the add-on, the bat drawn by mark.py. Returns its width."""
+        if not MARK.exists():
+            raise FileNotFoundError(f"{MARK} missing: draw it (python -I tools/visuals/mark.py)")
+        with Image.open(MARK) as bat:
+            bat = bat.resize((round(bat.width * height / bat.height), height), Image.Resampling.LANCZOS)
+        mask = Image.new("L", self.size)
+        mask.paste(bat, (round(left), round(middle - height / 2)))
+        self._lay(mask, CREAM, height / 10)
+        return bat.width
+
+    def leader(self, points):
+        """A line that ends in a dot."""
+        def draw(pen, scale):
+            path = [(x * scale, y * scale) for x, y in points]
+            pen.line(path, fill=255, width=2 * scale, joint="curve")
+            (x, y), dot = path[-1], 6.5 * scale
+            pen.ellipse([x - dot, y - dot, x + dot, y + dot], fill=255)
+
+        self._lay(self._drawn(draw, (0, 0, *self.size), 3), ROSE, 3)
+
+    def rule(self, x, y, width):
+        """A thin line that fades at its right end."""
+        fade = np.linspace(255, 0, round(width)).astype(np.uint8)
+        self.image.paste(ROSE, (round(x), round(y), round(x) + len(fade), round(y) + 3), Image.fromarray(np.tile(fade, (3, 1))))
+
+    # ------------------------------------------------------------ what the images share
+    def caption(self, title, line):
+        """The mark, a title and one line under it, bottom left."""
+        height = self.size[1]
+        self.ground()
+        self.shade([(0, 0), (0.7, 0), (1, 225)])
+        x = MARGIN + self.mark(MARGIN, height - 108, 74) + 28
+        self.text((x, height - 118), title, 60, style=BOLD, spacing=0.02)
+        self.text((x, height - 66), line, 34, GREY)
+
+    def title(self, scale, top, lines, mark=0):
+        """The name of the add-on on the left, over a shade."""
+        self.shade([(0, 215), (0.3, 150), (0.56, 0), (1, 0)], horizontal=True)
+        left, y = round(76 * scale), top
+        if mark:
+            self.mark(left, y - 42 - mark / 2, mark)
+        self.text((left, y), "SKYRIM SPECIAL EDITION", round(27 * scale), GREY, spacing=0.22)
+        for words in ("Dracula's Castle", "Transylvania Start"):
+            y += round(104 * scale)
+            width = self.text((left, y), words, round(100 * scale), style=BOLD, spacing=0.01)
+        y += round(34 * scale)
+        self.rule(left, y, width)
+        for i, line in enumerate(lines):
+            y += round(54 * scale)
+            self.text((left, y), line, round(38 * scale), GREY if i else WHITE)
+
+    def heading(self, x, title, line):
+        """What one of the panels side by side shows, centred at its top."""
+        self.text((x, 84), title, 46, style=BOLD, anchor="m", spacing=0.01)
+        self.text((x, 126), line, 30, ROSE, anchor="m")
+
+    def note(self, at, place, title, line, text="", width=400, right=False):
+        """A note on the left or on the right of the view, tied to a place of it."""
+        x, y = at
+        self.text((x, y), title, 42, style=BOLD, spacing=0.01)
+        self.text((x, y + 36), line, 28, ROSE)
+        for i, words in enumerate(wrap(text, font(29), width)):
+            self.text((x, y + 74 + 36 * i), words, 29)
+        end = (x - 24 if right else x + width, y - 13)
+        self.leader([end, (end[0] + (place[0] - end[0]) * 0.25, end[1]), place])
+
+    def panel(self, box):
+        """A dark frame, like the ones of the game's messages."""
+        behind = self.image.crop(box).filter(ImageFilter.GaussianBlur(6))
+        self.image.paste(Image.blend(behind, Image.new("RGB", behind.size, INK), 0.82), box[:2])
+        pen, (left, top, right, bottom) = ImageDraw.Draw(self.image), box
+        pen.rectangle(box, outline=(150, 152, 150), width=2)
+        pen.rectangle([left + 7, top + 7, right - 7, bottom - 7], outline=(80, 82, 82), width=1)
+
+
+def side_by_side(size, views, gap=6):
+    """Views (shot, centring) next to each other, and the centre of each."""
+    width = (size[0] - gap * (len(views) - 1)) // len(views)
+    image = Image.new("RGB", size, INK)
+    for i, (shot, centring) in enumerate(views):
+        image.paste(frame(shot, (width, size[1]), centring), (i * (width + gap), 0))
+    return Canvas(image), [i * (width + gap) + width // 2 for i in range(len(views))]
 
 
 # ---------------------------------------------------------------- output
-def stamp(img, assets, size=None):
-    """The illustration notice, bottom right."""
-    c = Canvas(assets, img if img.mode == "RGBA" else img.convert("RGBA"))
-    size = size or max(15, round(img.width / 92))
-    margin = round(size * 0.9)
-    c.text((img.width - margin, img.height - margin), NOTICE, size, (205, 205, 200), LIGHT, "rs", 0.03,
-           (DARK + (235,), 4))
-    return c.img
-
-
-def save(img, name, stamp_assets=None):
-    """The only writer of docs/images/<name>.jpg (build.py calls it). Stamped when stamp_assets is given.
+def save(canvas, name):
+    """The only writer of docs/images/<name>.jpg (build.py calls it): every image says that it is a render.
     Deterministic: same pixels, same bytes. Returns (path, sha256)."""
-    if stamp_assets is not None:
-        img = stamp(img, stamp_assets)
+    width, height = canvas.size
+    canvas.ground()
+    canvas.text((width - 20, height - 14), NOTICE, max(13, round(height / 62)), GREY, anchor="r")
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{name}.jpg"
-    img.convert("RGB").save(path, quality=92, subsampling=0, optimize=True, progressive=True)
+    canvas.image.save(path, quality=90, optimize=True, progressive=True)
     return path, hashlib.sha256(path.read_bytes()).hexdigest()

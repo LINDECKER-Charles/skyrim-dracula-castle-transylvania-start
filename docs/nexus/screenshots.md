@@ -6,12 +6,15 @@ Rendus faits par `tools/visuals/` : chaque légende commence par « Illustration
 |---|---|---|
 | 1 | `nexus-cover.jpg` | Dracula's Castle - Transylvania Start |
 | 2 | `solitude.jpg` | Illustration: the shore of Solitude, with Dracula's Castle alone and with this add-on. |
-| 3 | `steps.jpg` | Illustration: make the tome, read it, travel. |
-| 4 | `castle.jpg` | Illustration: the castle in Transylvania. |
+| 3 | `castle.jpg` | Illustration: the castle in Transylvania. |
+| 4 | `steps.jpg` | Illustration: make the tome, read it, travel. |
 | 5 | `tome.jpg` | Illustration: the tome and what it is made of. |
-| 6 | `entrance.jpg` | Illustration: the front door, where the passage arrives and Leo waits. |
-| 7 | `bridges.jpg` | Illustration: every tower door now leads to the next bridge, up to the Count. |
-| 8 | `enemies.jpg` | Illustration: the enemies of the bridges stand in Transylvania too. |
+| 6 | `power.jpg` | Illustration: what the power says. The same one takes you back. |
+| 7 | `entrance.jpg` | Illustration: the front door, where the passage arrives. |
+| 8 | `leo.jpg` | Illustration: Leo Belmont waits by the front door. |
+| 9 | `bridges.jpg` | Illustration: the six bridges up to the Count, and who stands there. |
+| 10 | `enemies.jpg` | Illustration: the enemies of the bridges stand in Transylvania too. |
+| 11 | `count.jpg` | Illustration: the Count's door, at the top of the climb. |
 
 `nexus-cover.jpg` est l'image principale. `nexus-header.jpg` va dans le champ *Header*, sans titre : Nexus écrit le nom du
 mod par-dessus. `banner.jpg` ne sert qu'aux README.

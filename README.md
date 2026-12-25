@@ -26,8 +26,8 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 ![Illustration: the shore of Solitude, with Dracula's Castle alone and with this add-on.](docs/images/solitude.jpg)
 *Illustration: the shore of Solitude, with Dracula's Castle alone and with this add-on.*
 
-![Illustration: the castle in Transylvania.](docs/images/castle.jpg)
-*Illustration: the castle in Transylvania.*
+![Illustration: the six bridges up to the Count, and who stands there.](docs/images/bridges.jpg)
+*Illustration: the six bridges up to the Count, and who stands there.*
 
 ## Getting there
 
@@ -39,6 +39,9 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 3. Read it, then use the power: you arrive at the front door. Used at the castle, it takes you back to where you left.
 
 The power is refused in combat. The teleport spell that the original mod gives after the final boss is unchanged.
+
+![Illustration: Leo Belmont waits by the front door.](docs/images/leo.jpg)
+*Illustration: Leo Belmont waits by the front door.*
 
 ## Installation
 

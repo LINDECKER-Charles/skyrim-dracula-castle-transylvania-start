@@ -6,7 +6,6 @@ Text anchors: first letter l / m / r (left, centre, right), second s (baseline).
 """
 import hashlib
 import json
-import math
 from functools import cache
 from pathlib import Path
 
@@ -16,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "images"
 FRAMES = ROOT / "work" / "scenes" / "frames"
+MARK = FRAMES / "mark.png"
 FACE = Path("C:/Windows/Fonts/bahnschrift.ttf")  # shipped with Windows
 
 LIGHT, BOLD = "Light Condensed", "SemiBold Condensed"
@@ -139,24 +139,16 @@ class Canvas:
         self._lay(mask, colour, max(2, size / 9))
         return total
 
-    def mark(self, middle, height):
-        """The mark of the add-on: a door under a pointed arch, with its rose window."""
-        def draw(pen, scale):
-            tall, stroke = height * scale, max(3, round(height * scale * 0.036))
-            half, foot, wide = tall * 0.55, tall * 1.05, tall * 0.56
-            left, right, spring = half - wide / 2, half + wide / 2, tall * 0.05 + wide * math.sqrt(3) / 2
-            turns = [math.radians(60 * i / 48) for i in range(49)]
-            arch = [(right - wide * math.cos(a), spring - wide * math.sin(a)) for a in turns]
-            arch += [(left + wide * math.cos(a), spring - wide * math.sin(a)) for a in reversed(turns)]
-            pen.line([(left, spring), (left, foot), (right, foot), (right, spring)], fill=255, width=stroke, joint="curve")
-            pen.line(arch, fill=255, width=stroke, joint="curve")
-            ring, centre, lintel = tall * 0.115, spring - tall * 0.09, spring + tall * 0.11
-            pen.ellipse([half - ring, centre - ring, half + ring, centre + ring], outline=255, width=stroke)
-            pen.line([(left, lintel), (right, lintel)], fill=255, width=stroke)
-            pen.line([(half, lintel), (half, foot)], fill=255, width=stroke)
-
-        x, y, reach = *middle, height * 0.55
-        self._lay(self._drawn(draw, (x - reach, y - reach, x + reach, y + reach)), CREAM, max(2, height / 16))
+    def mark(self, left, middle, height):
+        """The mark of the add-on, the bat drawn by mark.py. Returns its width."""
+        if not MARK.exists():
+            raise FileNotFoundError(f"{MARK} missing: draw it (python -I tools/visuals/mark.py)")
+        with Image.open(MARK) as bat:
+            bat = bat.resize((round(bat.width * height / bat.height), height), Image.Resampling.LANCZOS)
+        mask = Image.new("L", self.size)
+        mask.paste(bat, (round(left), round(middle - height / 2)))
+        self._lay(mask, CREAM, height / 10)
+        return bat.width
 
     def leader(self, points):
         """A line that ends in a dot."""
@@ -179,16 +171,16 @@ class Canvas:
         height = self.size[1]
         self.ground()
         self.shade([(0, 0), (0.7, 0), (1, 225)])
-        self.mark((112, height - 108), 124)
-        self.text((172, height - 118), title, 60, style=BOLD, spacing=0.02)
-        self.text((172, height - 66), line, 34, GREY)
+        x = MARGIN + self.mark(MARGIN, height - 108, 74) + 28
+        self.text((x, height - 118), title, 60, style=BOLD, spacing=0.02)
+        self.text((x, height - 66), line, 34, GREY)
 
     def title(self, scale, top, lines, mark=0):
         """The name of the add-on on the left, over a shade."""
         self.shade([(0, 215), (0.3, 150), (0.56, 0), (1, 0)], horizontal=True)
         left, y = round(76 * scale), top
         if mark:
-            self.mark((left + mark * 0.28, y - mark * 0.78), mark)
+            self.mark(left, y - 42 - mark / 2, mark)
         self.text((left, y), "SKYRIM SPECIAL EDITION", round(27 * scale), GREY, spacing=0.22)
         for words in ("Dracula's Castle", "Transylvania Start"):
             y += round(104 * scale)

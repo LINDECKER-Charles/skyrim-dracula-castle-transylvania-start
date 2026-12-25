@@ -1,15 +1,16 @@
 # Visuals
 
 The images of `docs/images/` are renders: the castle in Transylvania, the shore of Solitude and its forge, assembled in Blender from the installed Skyrim
-Special Edition and Dracula's Castle, then captioned. Two commands, from anywhere:
+Special Edition and Dracula's Castle, then captioned. Three commands, from anywhere:
 
     python -I tools/visuals/scenes.py                          # export the place, assemble it, render the views
+    python -I tools/visuals/mark.py                            # draw the mark, the bat of Dracula's Castle
     python -I tools/visuals/build.py                           # compose docs/images/
 
 `-I` because the scripts parse files read from the game. `scenes.py`: `--skip-export` and `--skip-build` reuse what is in
 `work/`, `--no-render` stops once the places are assembled, `--views FILE` tries another list of views, `--draft` renders
-small and quick into `work/scenes/drafts/`, `--game DIR` names the game folder instead of detecting it. Both: `--only a,b`
-limits the run to some shots or images.
+small and quick into `work/scenes/drafts/`, `--game DIR` names the game folder instead of detecting it. `--only a,b`
+limits `scenes.py` to some shots, `build.py` to some images.
 
 Needs:
 
@@ -60,7 +61,7 @@ horizon and zenith colours, moonlights, mist), `veils` (how much of each group s
 One module per image in `images/`: `SIZE` and `render(docs)`, which lays shades, a caption or notes over a view with
 `kit.py`. The look is the one of
 [Thieves Guild Trophy Placeholders](https://github.com/LINDECKER-Charles/skyrim-thief-guilde-placeholder): one view, one
-title, one line, the mark in cream, a single colour for what is secondary. Rules:
+title, one line, the bat in cream, a single colour for what is secondary. Rules:
 
 1. A caption quotes a sentence of `README.md` or `docs/DESIGN.md` (`docs.readme`, `docs.design`): when the document
    changes, the build stops. The text of the power is read from the class that writes it in the plugin.

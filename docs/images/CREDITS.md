@@ -69,8 +69,10 @@ requires and links the original; they will be changed or removed if ayrasci, or 
 Skyrim, The Elder Scrolls and Bethesda are trademarks of ZeniMax Media Inc. and its affiliates. This project is not
 affiliated with them, nor with Konami; none of their logos appears in any image.
 
-**Typeface.** The text is set in Bahnschrift, a font of Windows: no font file is stored in this repository. The mark, a
-door under a pointed arch, is drawn by the tools for this add-on.
+**Typeface.** The text is set in Bahnschrift, a font of Windows: no font file is stored in this repository.
+
+**Mark.** The bat is the silhouette of the one of Dracula's Castle, a resource by Mihail (Enemy Bats), computed from the
+installed mesh: the mesh is not stored in this repository.
 
 ## License
 

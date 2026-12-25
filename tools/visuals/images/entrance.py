@@ -1,12 +1,11 @@
-"""The front door, where the passage arrives and Leo waits."""
-from images import _scene
+"""The front door, where the passage arrives."""
+import kit
 
-NAME = "entrance"
 SIZE = (1920, 1080)
-STAMP = True
 
 
-def render(assets):
-    assets.src.design("Leo waits at the front door in Transylvania.")
-    return _scene.captioned(assets, "entrance", SIZE, "The front door",
-                            "The passage arrives here, and Leo Belmont waits for you")
+def render(docs):
+    docs.readme("you arrive at the front door.")
+    c = kit.Canvas(kit.frame("entrance", SIZE))
+    c.caption("The front door", "The passage arrives here")
+    return c

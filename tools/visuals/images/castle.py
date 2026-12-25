@@ -1,12 +1,11 @@
 """The castle in its mountains."""
-from images import _scene
+import kit
 
-NAME = "castle"
 SIZE = (1920, 1080)
-STAMP = True
 
 
-def render(assets):
-    assets.src.design("the Transylvania ones enabled")
-    return _scene.captioned(assets, "castle", SIZE, "Transylvania from the start",
-                            "The castle stands here on the first day, not off the Solitude docks")
+def render(docs):
+    docs.readme("The castle stands in Transylvania from the start")
+    c = kit.Canvas(kit.frame("castle", SIZE))
+    c.caption("Transylvania from the start", "The castle stands here on the first day")
+    return c

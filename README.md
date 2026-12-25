@@ -49,6 +49,9 @@ The power is refused in combat. The teleport spell that the original mod gives a
 2. Install the archive as a new mod and enable `DraculasCastleTransylvaniaStart.esp`, after `DraculasCastle.esp`.
 3. With a Solitude overhaul, load the overhaul **after both plugins**, see below.
 
+MO2 and Vortex open a small installer with the banner of the mod and a single *Thanks* option, ticked and locked: there is
+nothing to choose, just confirm.
+
 Start a new game, or add it to a save **before your first visit to the castle**. If the castle has already moved to
 Transylvania in your save, you do not need this mod.
 

@@ -23,6 +23,9 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 - No SKSE needed. ESL-flagged plugin, three small scripts, no asset or script of the original mod.
 - Works with or without [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680), in any order.
 
+![Illustration: the shore of Solitude, with Dracula's Castle alone and with this add-on.](docs/images/solitude.jpg)
+*Illustration: the shore of Solitude, with Dracula's Castle alone and with this add-on.*
+
 ![Illustration: the castle in Transylvania.](docs/images/castle.jpg)
 *Illustration: the castle in Transylvania.*
 
@@ -63,7 +66,7 @@ Each change, its reason and its in-game check are in [docs/DESIGN.md](docs/DESIG
 
 ## Images
 
-The pictures are renders, not in-game screenshots: the castle, assembled in Blender from the files of the game and of
+The pictures are renders, not in-game screenshots: places of the game and of the castle, assembled in Blender from the files of the game and of
 Dracula's Castle. Sources and credits: [docs/images/CREDITS.md](docs/images/CREDITS.md).
 
 ## Building from source
@@ -89,6 +92,7 @@ dotnet test --solution TransylvaniaStart.slnx
 | `dist/` | the mod folder, as published |
 | `docs/` | design notes, images, texts of the Nexus page |
 | `tools/visuals/` | generator of the images |
+| `tools/video/` | the presentation film |
 
 See the [contributing guide](.github/CONTRIBUTING.md) and the [changelog](.github/CHANGELOG.md).
 

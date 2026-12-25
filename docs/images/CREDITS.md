@@ -2,7 +2,7 @@
 
 The images of this folder are **renders, not in-game screenshots**. [`tools/visuals/`](../../tools/visuals/README.md)
 reads an installed copy of **The Elder Scrolls V: Skyrim Special Edition** and of **Dracula's Castle** by ayrasci on the
-maintainer's machine, assembles places of the castle in Blender at the positions `DraculasCastle.esp` and
+maintainer's machine, assembles the castle, the shore of Solitude and its forge in Blender at the positions the game, `DraculasCastle.esp` and
 `DraculasCastleTransylvaniaStart.esp` set, and lays the captions over them. Each image says so in a corner.
 
 No file of the game or of Dracula's Castle is in this repository, not even in extracted or converted form: the tools
@@ -15,9 +15,12 @@ contains none of these images.
 | `nexus-cover.jpg` | 1920x1080 | the same view, title |
 | `nexus-header.jpg` | 1300x372 | the same view, no title |
 | `castle.jpg` | 1920x1080 | the castle in its mountains |
+| `solitude.jpg` | 1920x1080 | the shore of Solitude with the castle of the original, and without it |
+| `steps.jpg` | 1920x1080 | the tome with its ingredients, the tome, the front door |
+| `tome.jpg` | 1920x1080 | the tome and its ingredients, laid on the table of the forge of Solitude for the picture |
 | `entrance.jpg` | 1920x1080 | the front door |
 | `bridges.jpg` | 1920x1080 | the towers and their bridges |
-| `tome.jpg` | 1920x1080 | the tome and its ingredients, laid on a parapet of the castle for the picture |
+| `enemies.jpg` | 1920x1080 | two enemies in front of a tower door |
 
 **What differs from the game.** The renderer is Blender's Cycles, not the game's engine: light bounces, materials are
 approximated, and there are no particles, animated effects or weather. The night sky, the mist, the sea and some

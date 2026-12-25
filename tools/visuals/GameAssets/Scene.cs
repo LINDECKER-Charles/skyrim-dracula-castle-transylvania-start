@@ -24,7 +24,8 @@ internal static partial class Scene
     private static partial Regex TexturePath();
 
     /// <param name="enabled">Markers the scene treats as enabled, whatever their own flag: the point of the story shown.</param>
-    /// <param name="props">JSON list of items to lay out for the picture: form ("03AD5B:Skyrim.esm"), position, rotation.</param>
+    /// <param name="props">JSON list of items to lay out for the picture: form ("03AD5B:Skyrim.esm"), position, rotation,
+    /// and the name of the group it fades with, if any.</param>
     public static int Export(string data, string plugin, string patch, string modFolder, string output, string place, (int X, int Y, int Radius)? area,
         string? props, IReadOnlyList<string> enabled)
     {
@@ -161,7 +162,7 @@ internal static partial class Scene
             var form = Resolve<ISkyrimMajorRecordGetter>(order, FormKey.Factory(prop.Form)) ?? throw new UsageException($"no form {prop.Form}");
             var model = (form as IModeledGetter)?.Model;
             return new ObjectOut($"prop{i} {prop.Form}", form.EditorID, Records.TypeName(form), MeshFile(model?.File.GivenPath),
-                prop.Position, prop.Rotation, 1, Swaps(order, model), null);
+                prop.Position, prop.Rotation, 1, Swaps(order, model), null, prop.Veil);
         });
     }
 
@@ -306,9 +307,9 @@ internal static partial class Scene
     }
 
     private sealed record ObjectOut(string FormKey, string? EditorId, string Type, string? Model, double[] Position, double[] Rotation,
-        double Scale, List<TextureSwap>? Textures, LightOut? Light);
+        double Scale, List<TextureSwap>? Textures, LightOut? Light, string? Veil = null);
 
-    private sealed record Prop(string Form, double[] Position, double[] Rotation);
+    private sealed record Prop(string Form, double[] Position, double[] Rotation, string? Veil = null);
 
     private sealed record TextureSwap(string Shape, List<string?> Maps);
 

@@ -23,6 +23,9 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 - Fonctionne avec ou sans [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680), dans
   n'importe quel ordre.
 
+![Illustration : la côte de Solitude, avec Dracula's Castle seul puis avec cette extension.](docs/images/solitude.jpg)
+*Illustration : la côte de Solitude, avec Dracula's Castle seul puis avec cette extension.*
+
 ![Illustration : le château en Transylvanie.](docs/images/castle.jpg)
 *Illustration : le château en Transylvanie.*
 
@@ -68,7 +71,7 @@ Chaque modification, sa raison et son contrôle en jeu : [docs/DESIGN.md](docs/D
 
 ## Images
 
-Les images sont des rendus, pas des captures en jeu : le château, assemblé dans Blender à partir des fichiers du jeu et de
+Les images sont des rendus, pas des captures en jeu : des lieux du jeu et du château, assemblés dans Blender à partir des fichiers du jeu et de
 Dracula's Castle. Sources et crédits : [docs/images/CREDITS.md](docs/images/CREDITS.md).
 
 ## Générer depuis les sources

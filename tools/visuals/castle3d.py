@@ -1,21 +1,26 @@
 """Blender side of the renders: assembles a scene of `GameAssets scene` and renders cameras in it (Cycles, GPU).
 
 Run by Blender in background mode, the environment variable PYNIFLY naming the folder that holds PyNifly's io_scene_nifly:
-    blender -b --factory-startup --python castle3d.py -- build  ASSETS PLACE OUT.blend
+    blender -b --factory-startup --python castle3d.py -- build  ASSETS PLACE OUT.blend [ASSETS]
     blender -b --factory-startup --python castle3d.py -- shoot  ASSETS IN.blend SHOTS.json OUT_DIR [--draft]
 
 `build` turns every reference into an instance of its mesh, with the textures, vertex colours and transparency the game
-gives it, its lights and its landscape. `shoot` renders the shots of a JSON list: name, size, camera, target, lens...
+gives it, its lights and its landscape; the second ASSETS holds the same place in another state, and what differs can fade
+from one to the other (veil.py). `shoot` renders the shots of a JSON list: name, size, camera, target, lens...
 Units: 1 Blender metre = 100 game units.
 """
 import json
 import math
 import os
 import sys
+import time
 from pathlib import Path
 
 import bpy
 from mathutils import Euler, Matrix, Quaternion, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import veil  # noqa: E402
 
 UNIT = 0.01
 CELL = 4096
@@ -569,8 +574,9 @@ def night(shot, materials_data):
     if sky.get("mist"):
         density, falloff = sky["mist"]
         box = bpy.data.meshes.new("mist")
-        water = scene["water"]
-        c, r, low, high = Vector(shot["target"]) * UNIT, 1200, water - 10, water + 640
+        c = Vector(shot["target"]) * UNIT
+        water = scene.get("water", c.z)  # a walled city has no water level of its own
+        r, low, high = 1200, water - 10, water + 640
         corners = [(c.x + a * r, c.y + b * r, z) for z in (low, high) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         box.from_pydata(corners, [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
         mat, mn, ml, mo = materials_data.new("mist")
@@ -588,8 +594,21 @@ def night(shot, materials_data):
 
 
 # -------------------------------------------------------------------------------------------------------------- build
-def build(assets, place, target):
-    scene = json.loads((Path(assets) / "scenes" / f"{place}.json").read_text(encoding="utf-8"))
+def states(assets, place, other):
+    """The export of a place. With that of its other state: what only the first one has is veiled as "castle", what only
+    the other one has joins it as "castle-absent"."""
+    scene, *others = (json.loads((Path(a) / "scenes" / f"{place}.json").read_text(encoding="utf-8")) for a in (assets, other) if a)
+    for kind in ("objects", "actors") if others else ():
+        here, there = ({thing["formKey"] for thing in s[kind]} for s in (scene, others[0]))
+        for thing in scene[kind]:
+            if thing["formKey"] not in there:
+                thing["veil"] = "castle"
+        scene[kind] += [{**thing, "veil": "castle-absent"} for thing in others[0][kind] if thing["formKey"] not in here]
+    return scene
+
+
+def build(assets, place, target, other=None):
+    scene = states(assets, place, other)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials = Materials(Path(assets) / "data")
     meshes = Meshes(Path(assets) / "data", materials)
@@ -605,7 +624,7 @@ def build(assets, place, target):
             if mesh is not None:
                 obj = bpy.data.objects.new(o["formKey"], mesh)
                 obj.matrix_world = world
-                obj["model"], obj["editorId"] = o["model"], o["editorId"] or ""
+                obj["model"], obj["editorId"], obj["veil"] = o["model"], o["editorId"] or "", o.get("veil") or ""
                 groups["objects"].objects.link(obj)
         if o["light"]:
             light = bpy.data.lights.new(o["formKey"], "POINT")
@@ -615,7 +634,7 @@ def build(assets, place, target):
             light.shadow_soft_size = 0.12
             obj = bpy.data.objects.new(o["formKey"], light)
             obj.location = world.translation
-            obj["editorId"] = o["editorId"] or ""
+            obj["editorId"], obj["veil"] = o["editorId"] or "", o.get("veil") or ""
             groups["lights"].objects.link(obj)
     poses = Poses(Path(assets) / "data")
     for a in scene["actors"]:
@@ -625,7 +644,7 @@ def build(assets, place, target):
             if mesh is not None:
                 obj = bpy.data.objects.new(f"{a['formKey']} {Path(model).stem}", mesh)
                 obj.matrix_world = placement(a["position"], [0, 0, a["rotation"][2]], a["scale"])
-                obj["model"], obj["editorId"] = model, a["editorId"] or ""
+                obj["model"], obj["editorId"], obj["veil"] = model, a["editorId"] or "", a.get("veil") or ""
                 groups["actors"].objects.link(obj)
     for land in scene["land"]:
         landscape(land, materials, groups["land"])
@@ -645,9 +664,8 @@ def build(assets, place, target):
 
 
 # -------------------------------------------------------------------------------------------------------------- shoot
-def shoot(assets, blend, shots, output, draft):
-    bpy.ops.wm.open_mainfile(filepath=str(Path(blend).resolve()))
-    scene = bpy.context.scene
+def set_up(scene, draft):
+    """Cycles, as every view and the film use it."""
     prefs = bpy.context.preferences.addons["cycles"].preferences
     prefs.compute_device_type = "OPTIX"
     prefs.get_devices()
@@ -659,29 +677,32 @@ def shoot(assets, blend, shots, output, draft):
     scene.cycles.max_bounces = 6
     scene.cycles.transparent_max_bounces = 32
     scene.cycles.sample_clamp_indirect = 4.0
-    scene.cycles.use_fast_gi = True  # the cell's ambient light, which walls would block as real light
     scene.cycles.fast_gi_method = "ADD"
     scene.render.use_persistent_data = True
     scene.render.use_simplify = True
     scene.cycles.texture_limit_render = "1024" if draft else "2048"
     scene.view_settings.view_transform = "AgX"
-    lights = {l.name: l.energy for l in bpy.data.lights}
-    camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
-    scene.collection.objects.link(camera)
-    scene.camera = camera
-    scene.world.light_settings.distance = 4.0
-    background = scene.world.node_tree.nodes["Background"].inputs[1]
-    materials = Materials(Path(assets) / "data")
-    for shot in json.loads(Path(shots).read_text(encoding="utf-8")):
-        w, h = shot.get("size", [1920, 1080])
-        scale = 0.4 if draft else 1.0
-        scene.render.resolution_x, scene.render.resolution_y = round(w * scale), round(h * scale)
-        scene.cycles.samples = 48 if draft else shot.get("samples", 256)
-        eye, look = Vector(shot["camera"]) * UNIT, Vector(shot["target"]) * UNIT
-        camera.location = eye
-        camera.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
-        camera.data.lens = shot.get("lens", 24)
-        camera.data.shift_x, camera.data.shift_y = shot.get("shift", (0, 0))  # view camera: keeps verticals vertical
+
+
+class Place:
+    """An assembled place, open in Blender, and what a shot changes in it."""
+
+    def __init__(self, assets, blend, draft):
+        bpy.ops.wm.open_mainfile(filepath=str(Path(blend).resolve()))
+        self.scene = bpy.context.scene
+        set_up(self.scene, draft)
+        self.lights = {o: o.data.energy for o in bpy.data.objects if o.type == "LIGHT"}
+        self.materials = Materials(Path(assets) / "data")
+        self.veils = veil.Veils()
+        self.camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
+        self.camera.data.clip_end = 5000
+        self.scene.collection.objects.link(self.camera)
+        self.scene.camera = self.camera
+        self.scene.world.light_settings.distance = 4.0
+
+    def light(self, shot):
+        """Lamps, sky, exposure and what shows: all that a shot sets but the camera."""
+        scene = self.scene
         for lamp in [o for o in bpy.data.objects if o.get("fill")]:
             bpy.data.objects.remove(lamp)
         for position, watts, colour in shot.get("fill", []):
@@ -690,31 +711,55 @@ def shoot(assets, blend, shots, output, draft):
             lamp = bpy.data.objects.new("fill", data)
             lamp.location, lamp["fill"] = Vector(position) * UNIT, True
             scene.collection.objects.link(lamp)
-        camera.data.clip_end = 5000
-        for light in bpy.data.lights:
-            if light.name in lights:
-                light.energy = lights[light.name] * shot.get("lights", 1.0)
-        scene.cycles.use_fast_gi = "sky" not in shot
+        scene.cycles.use_fast_gi = "sky" not in shot  # the cell's ambient light, which walls would block as real light
         if "sky" in shot:
-            night(shot, materials)
+            night(shot, self.materials)
         else:
-            background.default_value = shot.get("ambient", 1.0)
+            scene.world.node_tree.nodes["Background"].inputs[1].default_value = shot.get("ambient", 1.0)
             scene.world.light_settings.ao_factor = shot.get("ambient", 1.0)
         scene.view_settings.exposure = shot.get("exposure", 0.0)
         scene.view_settings.look = shot.get("look", "AgX - Medium High Contrast")
+        self.show(shot, shot.get("veils", {}))
+
+    def show(self, shot, levels):
+        """How much of each veiled group shows; its lights go with it."""
+        self.veils.set(levels)
+        for lamp, energy in self.lights.items():
+            lamp.data.energy = energy * shot.get("lights", 1.0) * self.veils.level(lamp.get("veil"))
+
+    def aim(self, shot):
+        eye, look = Vector(shot["camera"]) * UNIT, Vector(shot["target"]) * UNIT
+        self.camera.location = eye
+        self.camera.rotation_euler = (look - eye).to_track_quat("-Z", "Y").to_euler()
+        self.camera.data.lens = shot.get("lens", 24)
+        self.camera.data.shift_x, self.camera.data.shift_y = shot.get("shift", (0, 0))  # view camera: keeps verticals vertical
+
+
+def shoot(assets, blend, shots, output, draft):
+    place = Place(assets, blend, draft)
+    scene = place.scene
+    for shot in json.loads(Path(shots).read_text(encoding="utf-8")):
+        w, h = shot.get("size", [1920, 1080])
+        scale = 0.4 if draft else 1.0
+        scene.render.resolution_x, scene.render.resolution_y = round(w * scale), round(h * scale)
+        scene.cycles.samples = 48 if draft else shot.get("samples", 256)
+        place.aim(shot)
+        place.light(shot)
         scene.render.filepath = str((Path(output) / f"{shot['name']}.png").resolve())
+        started = time.time()
         bpy.ops.render.render(write_still=True)
-        print(f"rendered {shot['name']}")
+        print(f"rendered {shot['name']} in {time.time() - started:.0f} s")
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     if args[0] == "build":
-        build(*args[1:4])
+        build(*args[1:5])
     elif args[0] == "shoot":
         shoot(*args[1:5], draft="--draft" in args)
     else:
         sys.exit(f"unknown command: {args[0]}")
 
 
-main()
+if __name__ == "__main__":
+    main()

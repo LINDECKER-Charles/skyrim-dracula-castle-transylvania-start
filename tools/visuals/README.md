@@ -1,13 +1,13 @@
 # Visuals
 
-The images of `docs/images/` are renders of the castle: Transylvania, assembled in Blender from the installed Skyrim
+The images of `docs/images/` are renders: the castle in Transylvania, the shore of Solitude and its forge, assembled in Blender from the installed Skyrim
 Special Edition and Dracula's Castle, then captioned. Two commands, from anywhere:
 
     python -I tools/visuals/scenes.py                          # export the place, assemble it, render the views
     python -I tools/visuals/build.py                           # compose docs/images/
 
 `-I` because the scripts parse files read from the game. `--skip-extract`, `--skip-export` and `--skip-build` reuse what
-is in `work/`, `--only a,b` limits the run to some images or shots, `--draft` renders small and quick into
+is in `work/`, `--no-render` stops once the places are assembled, `--views FILE` tries another list of views, `--only a,b` limits the run to some images or shots, `--draft` renders small and quick into
 `work/scenes/drafts/`, `--game DIR` names the game folder instead of detecting it.
 
 Needs:
@@ -23,13 +23,19 @@ Needs:
 | `nexus-cover` | `castle` | Nexus main image and description |
 | `nexus-header` | `castle-wide` | Nexus page header |
 | `castle` | `castle` | README, Nexus gallery |
-| `entrance`, `bridges`, `tome` | same name | Nexus gallery and description, README (`tome`) |
+| `solitude` | `solitude-before`, `solitude-after` | README, Nexus gallery and description |
+| `steps` | `tome`, `tome-made`, `entrance` | Nexus gallery and description |
+| `bridges` | `towers` | Nexus gallery and description |
+| `entrance`, `enemies`, `tome` | same name | Nexus gallery and description, README (`tome`) |
+
+The view `solitude-calm` is for the film only (`../video/`), which starts each of its shots from one of these views.
 
 ## From the plugins to the views (`scenes.py`)
 
 `shots.json` lists the places and their shots. A place: `cell` (EditorID of an interior cell or of a worldspace), `area`
 ("X,Y,RADIUS" in cells, worldspaces only), `enabled` (object IDs of `DraculasCastle.esp` counted as enabled), `props`
-(items laid out for the picture: `form`, `position`, `rotation`).
+(items laid out for the picture: `form`, `position`, `rotation`, and `veil`, the name of the group they fade with),
+`without` (those of the `enabled` markers that the other state of the place lacks: what differs is the group `castle`).
 
 1. `GameAssets scene` (C# + Mutagen, built by CI) resolves the place over the load order: enabled references, texture
    swaps, lights, actors, landscape. It writes `work/scenes/<place>/scenes/<cell>.json` and copies the files it names, the
@@ -41,7 +47,7 @@ Needs:
 A shot: `name`, `camera` and `target` (game units), `lens` (mm, 36 mm sensor), `size` (default 1920x1080), `shift` (view
 camera shift: keeps verticals vertical), `exposure`, `samples`, `lights` (factor on the lights of the plugin), `fill`
 (`[position, watts, colour]` lamps added for the picture), `ambient` (interiors), `sky` (exteriors: moon, clouds,
-horizon and zenith colours, moonlights, mist).
+horizon and zenith colours, moonlights, mist), `veils` (how much of each group shows, from 0 to 1: `veil.py`).
 
 ## From the views to the images (`build.py`)
 

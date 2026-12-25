@@ -60,6 +60,7 @@ commit. The history is written in French, in the infinitive, lower case, without
 | `dist/` | `build(dist)` |
 | `README.md`, `README.fr.md` | `docs(readme)` |
 | `tools/visuals/`, `docs/images/` | `(images)` |
+| `tools/video/` | `(video)` |
 | `docs/nexus/` | `docs(nexus)` |
 | `docs/`, `SECURITY.md`, `.github/*.md`, issue templates | `docs`, no scope |
 | `.github/workflows/`, `.github/dependabot.yml` | `ci`, no scope |

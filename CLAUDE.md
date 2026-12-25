@@ -46,6 +46,7 @@ Carte `chemin → scope` (Conventional Commits en français).
 | `dist/` | `build(dist)` |
 | `README.md`, `README.fr.md` | `docs(readme)` |
 | `tools/visuals/`, `docs/images/` | `(images)` |
+| `tools/video/` | `(video)` |
 | `docs/nexus/` | `docs(nexus)` |
 | `docs/`, `SECURITY.md`, `.github/*.md`, modèles d'issue | `docs`, sans scope |
 | `.github/workflows/`, `.github/dependabot.yml` | `ci`, sans scope |

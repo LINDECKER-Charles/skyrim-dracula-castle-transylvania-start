@@ -24,6 +24,7 @@ contains none of these images.
 | `bridges.jpg` | 1920x1080 | the towers, each bridge and its enemies |
 | `enemies.jpg` | 1920x1080 | two enemies in front of a tower door |
 | `count.jpg` | 1920x1080 | the Count's door and its two guards |
+| `emblem.png` | 900x900 | the emblem of the add-on, transparent background |
 
 **What differs from the game.** The renderer is Blender's Cycles, not the game's engine: light bounces, materials are
 approximated, and there are no particles, animated effects or weather. The night sky, the mist, the sea and some
@@ -71,8 +72,8 @@ affiliated with them, nor with Konami; none of their logos appears in any image.
 
 **Typeface.** The text is set in Bahnschrift, a font of Windows: no font file is stored in this repository.
 
-**Mark.** The bat is the silhouette of the one of Dracula's Castle, a resource by Mihail (Enemy Bats), computed from the
-installed mesh: the mesh is not stored in this repository.
+**Emblem.** The castle in a crescent moon was modelled for this add-on by [`emblem.py`](../../tools/visuals/emblem.py), without
+any file of the game or of the mods. It is not a logo of Dracula's Castle.
 
 ## License
 

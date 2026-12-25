@@ -17,18 +17,14 @@ Brouillon de la page : rien n'est en ligne. Les textes à coller sont en anglais
 | Contenu adulte | non |
 | Tags | Patches, Quests, ESL, selon ce que propose Nexus |
 
-## Images
+## Images et film
 
-| Ordre | Fichier | Légende |
-|---|---|---|
-| Image principale | `nexus-cover.jpg` | |
-| Bandeau | `nexus-header.jpg` | |
-| 1 | `castle.jpg` | Illustration: the castle in Transylvania. |
-| 2 | `tome.jpg` | Illustration: the tome and what it is made of. |
-| 3 | `bridges.jpg` | Illustration: every tower door now leads to the next bridge. |
-| 4 | `entrance.jpg` | Illustration: the front door, where the passage arrives and Leo waits. |
+Ordre et légendes de la galerie : [`screenshots.md`](screenshots.md). La description charge ses images depuis
+`raw.githubusercontent.com` : elles ne s'affichent que si le dépôt est public.
 
-La description charge ses images depuis `raw.githubusercontent.com` : elles ne s'affichent que si le dépôt est public.
+Le film de présentation (50 s) se calcule avec [`tools/video/`](../../tools/video/README.md). Nexus ne l'accepte que par un
+lien YouTube, dans l'onglet *Videos*. Sa musique est celle du jeu : YouTube peut y poser une réclamation. Le dossier du film
+explique comment en mettre une autre.
 
 ## Permissions
 

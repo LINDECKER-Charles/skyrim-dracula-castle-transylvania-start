@@ -17,7 +17,7 @@ internal static class FomodInstaller
     public const string BannerPath = "fomod/images/banner.jpg";
 
     private const string ModName = Workspace.ModName;
-    private const string Author = "ShirouEmiya2420";
+    private const string Author = "HexAnti";
     private const string Website = "https://www.nexusmods.com/skyrimspecialedition/mods/205248";
     private const string Summary = "Dracula's Castle stands in Transylvania from the start. Requires Dracula's Castle.";
     private const string ThanksOption = "Thanks";

@@ -41,7 +41,7 @@ delete its pictures in `work/video/frames/`; `python tools/video/film.py` tells 
 | `render.ps1` | Runs everything in order |
 
 Each shot starts from a view of `../visuals/shots.json`, with its sky and its lamps: change the light there, for the image
-and for the film. The cuts fall on the beats of the music that the vampires' castle of Dawnguard plays (`AT` in `film.py`).
+and for the film. Most cuts fall on beats of the music that the vampires' castle of Dawnguard plays (`AT` in `film.py`).
 
 To put another music, replace `work/video/film/assets/music.wav` by a 50-second file, then run
 `avt hyperframes render work/video/film -o work/video/film.mp4 --quality delivery --video-frame-format png`.
@@ -51,5 +51,6 @@ To put another music, replace `work/video/film/assets/music.wav` by a 50-second 
 What `../visuals/` needs, and FFmpeg, HyperFrames and Python with fontTools. The script finds the programs where the local
 toolkits put them; `BLENDER` and `PYNIFLY` name other places.
 
-This is a render, and the film says so. The castle that fades away and the flash of the passage belong to the film: in the
-game, the castle was never there, and a loading screen may come between the two places.
+This is a render, and the film says so. The castle that fades away, the tome that waits on the table and the flash of the
+passage belong to the film: in the game, the castle was never there, a forge puts the tome in the inventory, and the power is
+used once the tome is read.

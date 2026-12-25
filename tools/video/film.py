@@ -13,7 +13,7 @@ SCENES = Path(__file__).resolve().parents[2] / "work" / "scenes"  # the places t
 PLACES = json.loads((Path(__file__).resolve().parents[1] / "visuals" / "shots.json").read_text(encoding="utf-8"))
 VIEWS = {view["name"]: (place, view) for place, content in PLACES.items() for view in content["shots"]}
 
-# The music is one track of the game in two takes: (second of the file, second of the film). The cuts fall on its beats.
+# The music is one track of the game in two takes: (second of the file, second of the film). Most cuts fall on its beats.
 FIRST, SECOND, JOIN = 45.2, 55.34, 28.8
 
 

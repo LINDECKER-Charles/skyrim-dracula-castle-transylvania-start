@@ -37,6 +37,9 @@ internal sealed record Workspace(string RepoRoot)
     /// <summary>Git-ignored output of <c>package</c>: release archive and checksums.</summary>
     public string ArtifactsDirectory => Path.Combine(RepoRoot, "artifacts");
 
+    /// <summary>Banner of the repository, also shown by the installer of the archive.</summary>
+    public string BannerPath => Path.Combine(RepoRoot, "docs", "images", "banner.jpg");
+
     public SafeFs Fs => new(RepoRoot);
 
     public static Workspace Locate()

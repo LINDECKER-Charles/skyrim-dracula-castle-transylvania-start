@@ -18,7 +18,6 @@ anglais, dans les fichiers de ce dossier.
 | Contenu adulte | non |
 | Langue | English |
 | Tags | Locations - Dungeons, Quests |
-| *Generative AI usage* | obligatoire, à déclarer par le mainteneur |
 
 ## Images et film
 
@@ -53,5 +52,4 @@ Bullseye55: the idea, and the burned books of the recipe.
 ## Avant de publier
 
 1. Dérouler en jeu les six contrôles de [`docs/DESIGN.md`](../DESIGN.md#in-game-checks).
-2. Répondre à *Generative AI usage* dans l'onglet *General*.
-3. Relire l'aperçu : images, liens, prérequis.
+2. Relire l'aperçu : images, liens, prérequis.

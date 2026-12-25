@@ -27,7 +27,7 @@ Each one is a class of `src/TransylvaniaStart/Changes/`, applied in this order b
 |---|---|
 | `initial-state` | The marker `4FE88B` and the Solitude interior doors start disabled, the Transylvania ones enabled. The lever that moves the castle is off: it would bring it back over Solitude. |
 | `tower-doors` | 13 outside doors get their destination, both ways, so the climb goes through the same towers in the same order as at Solitude. |
-| `terrace-shortcut` | A trapdoor and stairs lead from the Count's terrace down to the hall. They open when the Count dies, and replace the shortcut of the original. |
+| `terrace-shortcut` | A small statue named *Stairs*, by the tower door of the Count's terrace, leads down to the hall through a hidden trapdoor. It appears when the Count dies, and replaces the shortcut of the original. |
 | `encounters` | 19 outside enemies and 3 triggers are copied to the same place of the Transylvania castle. The originals follow the marker. |
 | `solitude-cleanup` | 25 other references near Solitude (collision, spiders, effects, rock, chain, stairs, guards) follow the marker too. |
 | `castle-guards` | The two friendly guards stand at the Transylvania entrance once the Count is dead. |
@@ -97,5 +97,5 @@ On a new game, or with `coc` from the main menu. `xx` is the index of `DraculasC
    save, refuse: he leaves for the Winking Skeever.
 5. **Climb.** Go through the six bridges up to the Count: every door opens on the next tower, and the enemies stand on
    the bridges.
-6. **After the Count's death.** The trapdoor of the terrace leads down to the hall, the enemies are gone, and the two
+6. **After the Count's death.** The statue named *Stairs* on the terrace leads down to the hall, the enemies are gone, and the two
    guards stand at the entrance.

@@ -16,6 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The outside doors of the Transylvania castle lead to the same towers as at Solitude, both ways: 12 of the 15 led
   nowhere.
 - The enemies of the bridges, their triggers, the two friendly guards and Leo Belmont are in Transylvania.
-- A trapdoor leads from the Count's terrace down to the hall once he is dead.
+- A small statue named *Stairs* on the Count's terrace leads down to the hall once he is dead.
 
 [1.0.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.0.0

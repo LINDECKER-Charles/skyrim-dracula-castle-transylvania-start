@@ -24,8 +24,8 @@ internal static partial class Scene
     private static partial Regex TexturePath();
 
     /// <param name="enabled">Markers the scene treats as enabled, whatever their own flag: the point of the story shown.</param>
-    /// <param name="props">JSON list of items to lay out for the picture: form ("03AD5B:Skyrim.esm"), position, rotation,
-    /// and the name of the group it fades with, if any.</param>
+    /// <param name="props">JSON list of what is laid out for the picture: form ("03AD5B:Skyrim.esm": an item, or the reference
+    /// of an actor, to stand where the scripts take it), position, rotation, and the group an item fades with, if any.</param>
     public static int Export(string data, string plugin, string patch, string modFolder, string output, string place, (int X, int Y, int Radius)? area,
         string? props, IReadOnlyList<string> enabled)
     {
@@ -37,9 +37,12 @@ internal static partial class Scene
             .Where(p => !p.IsDeleted && InArea(p, area) && IsEnabled(order, p, forced))
             .OrderBy(p => p.FormKey.ToString(), StringComparer.Ordinal).ToList();
 
+        var laid = Props(order, props);
         var objects = refs.OfType<IPlacedObjectGetter>().Select(o => Object(order, o)).OfType<ObjectOut>()
-            .Concat(Props(order, props)).ToList();
-        var actors = refs.OfType<IPlacedNpcGetter>().Select(n => Actor(order, n)).OfType<ActorBody>().ToList();
+            .Concat(laid.Where(p => p.Form is not IPlacedNpcGetter).Select((p, i) => Item(order, p.Prop, p.Form, i))).ToList();
+        var actors = refs.OfType<IPlacedNpcGetter>().Select(n => Actor(order, n))
+            .Concat(laid.Select(p => p.Form is IPlacedNpcGetter n ? Moved(order, p.Prop, n) : null))
+            .OfType<ActorBody>().ToList();
         var land = area is null ? [] : cells.Select(c => Land(order, c)).OfType<LandOut>()
             .GroupBy(l => (l.X, l.Y)).Select(g => g.Last()).ToList();
         var first = cells[^1];
@@ -154,17 +157,23 @@ internal static partial class Scene
             Records.Vector(at.Position), Angles(at), Records.Round(placed.Scale ?? 1f), Swaps(order, model), light);
     }
 
-    private static IEnumerable<ObjectOut> Props(LoadOrder order, string? file)
+    private static List<(Prop Prop, ISkyrimMajorRecordGetter Form)> Props(LoadOrder order, string? file)
     {
         var props = file is null ? [] : JsonSerializer.Deserialize<List<Prop>>(File.ReadAllText(file), Json.Options) ?? [];
-        return props.Select((prop, i) =>
-        {
-            var form = Resolve<ISkyrimMajorRecordGetter>(order, FormKey.Factory(prop.Form)) ?? throw new UsageException($"no form {prop.Form}");
-            var model = (form as IModeledGetter)?.Model;
-            return new ObjectOut($"prop{i} {prop.Form}", form.EditorID, Records.TypeName(form), MeshFile(model?.File.GivenPath),
-                prop.Position, prop.Rotation, 1, Swaps(order, model), null, prop.Veil);
-        });
+        return props.Select(prop => (prop, Resolve<ISkyrimMajorRecordGetter>(order, FormKey.Factory(prop.Form))
+            ?? throw new UsageException($"no form {prop.Form}"))).ToList();
     }
+
+    private static ObjectOut Item(LoadOrder order, Prop prop, ISkyrimMajorRecordGetter form, int index)
+    {
+        var model = (form as IModeledGetter)?.Model;
+        return new ObjectOut($"prop{index} {prop.Form}", form.EditorID, Records.TypeName(form), MeshFile(model?.File.GivenPath),
+            prop.Position, prop.Rotation, 1, Swaps(order, model), null, prop.Veil);
+    }
+
+    /// <summary>An actor laid out for the picture: the looks of a placed actor, elsewhere.</summary>
+    private static ActorBody? Moved(LoadOrder order, Prop prop, IPlacedNpcGetter actor) =>
+        Actor(order, actor) is { } body ? body with { Position = prop.Position, Rotation = prop.Rotation } : null;
 
     private static List<TextureSwap>? Swaps(LoadOrder order, IModelGetter? model) =>
         model?.AlternateTextures is { Count: > 0 } swaps

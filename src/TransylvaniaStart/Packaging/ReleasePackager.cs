@@ -4,9 +4,9 @@ using System.Text;
 namespace TransylvaniaStart.Packaging;
 
 /// <summary>
-/// Release archive of the committed <c>dist/</c> mod folder: the folder content at the archive root, which MO2 installs
-/// as is. Needs neither MO2 nor the game, so it runs on CI. Entries are sorted and carry a fixed timestamp, so the same
-/// files give the same archive with a given .NET runtime.
+/// Release archive of the committed <c>dist/</c> mod folder: the folder content at the archive root, then the installer
+/// that thanks the player (see <see cref="FomodInstaller"/>). Needs neither MO2 nor the game, so it runs on CI. Entries
+/// are sorted and carry a fixed timestamp, so the same files give the same archive with a given .NET runtime.
 /// </summary>
 internal static class ReleasePackager
 {
@@ -69,12 +69,18 @@ internal static class ReleasePackager
     public static (string ArchivePath, string Sha256) Package(Workspace workspace, string version)
     {
         var files = CommittedFiles(workspace);
+        if (!File.Exists(workspace.BannerPath))
+        {
+            throw new PatcherException($"{Relative(workspace, workspace.BannerPath)} absent : bannière de l'installeur.");
+        }
+
         var entries = files.Select(f => (RelativePath: f, Content: File.ReadAllBytes(Path.Combine(workspace.DistDirectory, f)))).ToList();
+        entries.AddRange(FomodInstaller.Entries(version, files, File.ReadAllBytes(workspace.BannerPath)));
         var archive = Zip(entries);
         var problems = Check(archive, entries);
         if (problems.Count > 0)
         {
-            throw PatcherException.WithDetails("L'archive ne restitue pas les fichiers de dist/ :", problems);
+            throw PatcherException.WithDetails("L'archive ne restitue pas les fichiers du mod et de l'installeur :", problems);
         }
 
         var fileName = ArchiveFileName(version);

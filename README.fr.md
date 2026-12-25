@@ -53,6 +53,9 @@ inchangé.
    `DraculasCastle.esp`.
 3. Avec une refonte de Solitude, chargez la refonte **après les deux plugins**, voir ci-dessous.
 
+MO2 et Vortex ouvrent un petit installeur avec la bannière du mod et une seule option *Thanks*, cochée et verrouillée :
+rien à choisir, il suffit de valider.
+
 Commencez une nouvelle partie, ou ajoutez le mod à une sauvegarde **avant votre première visite du château**. Si le
 château est déjà parti en Transylvanie dans votre sauvegarde, ce mod ne vous sert à rien.
 

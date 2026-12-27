@@ -6,7 +6,7 @@ namespace TransylvaniaStart.Changes;
 
 /// <summary>
 /// The way in and out: a tome made at any forge, without perk, teaching a power that opens a passage to the castle, or
-/// back to where the player came from. The teleport spell of the original, given after the Count's death, is untouched.
+/// back to where the player came from.
 /// </summary>
 internal sealed class PassageSpellChange : IChange
 {
@@ -50,16 +50,10 @@ internal sealed class PassageSpellChange : IChange
         TargetType = TargetType.Self,
         VirtualMachineAdapter = Scripts.Attach(Scripts.Entry(
             "DCT_PassageEffectScript",
-            ("Transylvania", Forms.Transylvania),
-            ("CastleLocation", Forms.CastleLocation),
             ("CastleMarker", Forms.TransylvaniaFrontMarker),
             ("ReturnMarker", NewForms.ReturnMarker),
-            ("FallbackMarker", Forms.SolitudeTravelMarker),
-            ("CombatMessage", NewForms.CombatMessage),
-            ("PortalSound", Forms.PortalSound),
-            ("TeleportOutEffect", Forms.TeleportOutEffect),
-            ("TeleportInEffect", Forms.TeleportInEffect),
-            ("TeleportIdle", Forms.TeleportIdle))),
+            ("FallbackMarker", NewForms.ShoreMarker),
+            ("CombatMessage", NewForms.CombatMessage))),
     };
 
     private static Spell Spell()

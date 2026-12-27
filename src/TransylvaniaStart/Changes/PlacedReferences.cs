@@ -60,10 +60,16 @@ internal static class PlacedReferences
         };
 
     /// <summary>Adds to the persistent cell of Transylvania: for references a script or another record points to.</summary>
-    public static void AddPersistent(PatchContext context, IPlaced placed)
+    public static void AddPersistent(PatchContext context, IPlaced placed) => AddPersistent(context, Forms.Transylvania, placed);
+
+    /// <summary>Adds to the persistent cell of a worldspace.</summary>
+    public static void AddPersistent(PatchContext context, FormKey worldspace, IPlaced placed) =>
+        AddPersistentToCell(context, context.LinkCache.Resolve<IWorldspaceGetter>(worldspace).TopCell!.FormKey, placed);
+
+    public static void AddPersistentToCell(PatchContext context, FormKey cell, IPlaced placed)
     {
         placed.MajorRecordFlagsRaw |= PersistentFlag;
-        Cell(context, TransylvaniaWorld(context).TopCell!.FormKey).Persistent.Add(placed);
+        Cell(context, cell).Persistent.Add(placed);
     }
 
     /// <summary>Adds to the Transylvania cell that contains the position.</summary>

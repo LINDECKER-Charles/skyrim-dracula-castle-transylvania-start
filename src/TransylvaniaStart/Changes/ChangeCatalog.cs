@@ -17,6 +17,7 @@ internal static class ChangeCatalog
         new CastleGuardsChange(),
         new LeoChange(),
         new PassageSpellChange(),
+        new WayOutChange(),
         new SetupQuestChange(),
     ];
 }

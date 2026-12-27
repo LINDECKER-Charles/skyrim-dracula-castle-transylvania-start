@@ -27,7 +27,8 @@ jobs:
           - language: actions
             build-mode: none
             runner: ubuntu-latest
-          # The image generator (tools/visuals), which parses game files.
+          # The Nexus Mods page checks and publisher (release/nexus), and the image generator (tools/visuals), which
+          # parses game files.
           - language: python
             build-mode: none
             runner: ubuntu-latest

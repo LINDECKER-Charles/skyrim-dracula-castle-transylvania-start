@@ -1,7 +1,7 @@
 # Page Nexus Mods
 
-Brouillon : mod [`205248`](https://www.nexusmods.com/skyrimspecialedition/mods/205248), non publié. Les textes à coller sont en
-anglais, dans les fichiers de ce dossier.
+En ligne : mod [`205248`](https://www.nexusmods.com/skyrimspecialedition/mods/205248). Les textes à coller sont en anglais, dans
+les fichiers de ce dossier. Aucune CI n'écrit sur cette page : fichier, description et prérequis se mettent à jour à la main.
 
 ## Champs
 
@@ -15,6 +15,7 @@ anglais, dans les fichiers de ce dossier.
 | Fichier principal | `DraculasCastleTransylvaniaStart-<version>.zip` de la release GitHub |
 | Description du fichier (255 caractères au plus) | [`file-description.txt`](file-description.txt) |
 | Prérequis | Dracula's Castle, mod `53976`, version `2b` |
+| Prérequis facultatif | Dracula's Castle Fix, mod `204680` : corrige des bugs du mod d'origine que cette extension ne touche pas |
 | Contenu adulte | non |
 | Langue | English |
 | Tags | Locations - Dungeons, Quests |

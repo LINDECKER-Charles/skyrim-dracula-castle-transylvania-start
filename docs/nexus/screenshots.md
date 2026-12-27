@@ -11,10 +11,11 @@ Rendus faits par `tools/visuals/` : chaque légende commence par « Illustration
 | 5 | `tome.jpg` | Illustration: the tome and what it is made of. |
 | 6 | `power.jpg` | Illustration: what the power says. The same one takes you back. |
 | 7 | `entrance.jpg` | Illustration: the front door, where the passage arrives. |
-| 8 | `leo.jpg` | Illustration: Leo Belmont waits by the front door. |
-| 9 | `bridges.jpg` | Illustration: the six bridges up to the Count, and who stands there. |
-| 10 | `enemies.jpg` | Illustration: the enemies of the bridges stand in Transylvania too. |
-| 11 | `count.jpg` | Illustration: the Count's door, at the top of the climb. |
+| 8 | `stone.jpg` | Illustration: the return stone, left of the bridge. |
+| 9 | `leo.jpg` | Illustration: Leo Belmont waits by the front door. |
+| 10 | `bridges.jpg` | Illustration: the six bridges up to the Count, and who stands there. |
+| 11 | `enemies.jpg` | Illustration: the enemies of the bridges stand in Transylvania too. |
+| 12 | `count.jpg` | Illustration: the Count's door, at the top of the climb. |
 
 `nexus-cover.jpg` est l'image principale. `nexus-header.jpg` va dans le champ *Header*, sans titre : Nexus écrit le nom du
 mod par-dessus. `banner.jpg` ne sert qu'aux README.

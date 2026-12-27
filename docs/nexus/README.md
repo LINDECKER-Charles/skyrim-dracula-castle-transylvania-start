@@ -17,6 +17,7 @@ se mettent à jour à la main.
 | Description du fichier (255 caractères au plus) | [`file-description.txt`](file-description.txt) |
 | Prérequis | Dracula's Castle, mod `53976`, version `2b` |
 | Prérequis facultatif | Dracula's Castle Fix, mod `204680` : corrige des bugs du mod d'origine que cette extension ne touche pas |
+| Mode des prérequis | *Mod requirements (legacy)*, une note par mod : le mode *File-to-file* rend tout prérequis obligatoire |
 | Contenu adulte | non |
 | Langue | English |
 | Tags | Locations - Dungeons, Quests |
@@ -75,7 +76,7 @@ Le workflow `Nexus Mods` (`.github/workflows/nexus.yml`) ne part que de `main` e
    `.github/CHANGELOG.md`, fusionner sur `main`.
 2. La CI publie la release GitHub `v<version>`, puis `nexus.yml` en télécharge l'archive, contrôle son SHA-256 et l'envoie
    sur Nexus. La version précédente est archivée, la version du mod mise à jour, les lignes du changelog ajoutées et les
-   prérequis reportés depuis la version précédente.
+   prérequis de fichier reportés depuis la version précédente. Ceux de la page (mode *legacy*) ne changent pas.
 3. Relire les avertissements du run : quarantaine antivirus, ou prérequis à vérifier à la main.
 
 Une version déjà sur Nexus ne repart jamais et une version plus basse est refusée. Après un échec, le prochain push sur
@@ -83,5 +84,5 @@ Une version déjà sur Nexus ne repart jamais et une version plus basse est refu
 
 ## Avant de publier
 
-1. Dérouler en jeu les six contrôles de [`docs/DESIGN.md`](../DESIGN.md#in-game-checks).
+1. Dérouler en jeu les neuf contrôles de [`docs/DESIGN.md`](../DESIGN.md#in-game-checks).
 2. Relire l'aperçu : images, liens, prérequis.

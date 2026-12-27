@@ -29,6 +29,7 @@ Needs:
 | `nexus-header` | `castle-wide` | Nexus page header |
 | `solitude` | `solitude-before`, `solitude-after` | README, Nexus gallery and description |
 | `castle`, `entrance` | same name | Nexus gallery |
+| `stone` | `stone` | README, Nexus gallery and description |
 | `steps` | `recipe`, `tome-made`, `entrance` | Nexus gallery and description |
 | `tome` | `recipe` | README, Nexus gallery and description |
 | `power` | `power` | Nexus gallery and description |

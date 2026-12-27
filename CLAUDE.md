@@ -2,7 +2,7 @@
 
 Extension du mod Skyrim SE **Dracula's Castle** (ayrasci, Nexus SE **53976**, v2b, préfixe `HO20_`) : le château est en
 Transylvanie dès le début, et un tome fabriqué à la forge y conduit. Un `DraculasCastleTransylvaniaStart.esp` flaggé ESL
-qui exige `DraculasCastle.esp`, plus trois scripts Papyrus (`DCT_*`), livrés comme un dossier de mod MO2.
+qui exige `DraculasCastle.esp`, plus des scripts Papyrus (`DCT_*`), livrés comme un dossier de mod MO2.
 
 ## Règles
 

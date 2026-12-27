@@ -13,7 +13,7 @@ internal sealed record CastleReport(IReadOnlyList<string> Problems, int Doors, i
 /// <summary>
 /// Checks the castle as a whole over the final load order, before and after the Count's death: every active door leads
 /// to a door that leads back, no way leads to the empty Solitude site, every arrival point and added actor stands on
-/// walkable ground, and nothing of the castle stays active near Solitude.
+/// walkable ground, nothing of the castle stays active near Solitude, and the way out ends on dry land.
 /// </summary>
 internal sealed class CastleVerifier
 {
@@ -21,6 +21,10 @@ internal sealed class CastleVerifier
     private const float MaxLandingGap = 32;
     private const float MaxActorGap = 1;
     private const float MaxHeight = 32;
+
+    /// <summary>Room left between the return stone and the paths of the actors, and how far from the arrival it can be.</summary>
+    private const float MinStoneGap = 48;
+    private const float MaxStoneDistance = 400;
 
     private readonly ImmutableLoadOrderLinkCache<ISkyrimMod, ISkyrimModGetter> _loadOrder;
     private readonly NavmeshSurface _ground;
@@ -56,6 +60,7 @@ internal sealed class CastleVerifier
         CheckSolitude(countAlive, "Comte vivant");
         CheckSolitude(countDead, "Comte mort");
         var actors = CheckActors();
+        CheckWayOut();
         return new CastleReport([.. _problems.Distinct()], doors.Doors, doors.Landings, actors);
     }
 
@@ -126,6 +131,30 @@ internal sealed class CastleVerifier
         CheckGround(_loadOrder.Resolve<IPlacedObjectGetter>(NewForms.LeoStartMarker).Placement().Position, MaxActorGap, "marqueur de Leo");
         return actors.Count + 1;
     }
+
+    private void CheckWayOut()
+    {
+        var tamriel = _loadOrder.Resolve<IWorldspaceGetter>(Forms.Tamriel);
+        var shore = PositionOf(NewForms.ShoreMarker);
+        if (WorldOf(NewForms.ShoreMarker) != Forms.Tamriel || shore.Z <= (tamriel.LandDefaults?.DefaultWaterHeight ?? float.MaxValue))
+        {
+            _problems.Add($"rive de Solitude : le repère n'est pas sur la terre ferme de Bordeciel ({shore}).");
+        }
+
+        var stone = PositionOf(NewForms.ReturnStoneRef);
+        if (Vectors.HorizontalDistance(stone, PositionOf(Forms.TransylvaniaFrontMarker)) > MaxStoneDistance)
+        {
+            _problems.Add($"pierre de retour : trop loin du point d'arrivée ({stone}).");
+        }
+
+        var path = _ground.Closest(stone, MaxHeight);
+        if (path is null || Vectors.HorizontalDistance(path.Value, stone) < MinStoneGap)
+        {
+            _problems.Add($"pierre de retour : sur le passage des personnages, ou loin de tout sol ({stone}).");
+        }
+    }
+
+    private P3Float PositionOf(FormKey placed) => _loadOrder.Resolve<IPlacedObjectGetter>(placed).Placement().Position;
 
     private void CheckGround(P3Float position, float maxGap, string what)
     {

@@ -51,10 +51,21 @@ internal static partial class RecordDiff
         return changes;
     }
 
+    /// <summary>
+    /// The children of a container are compared one by one, not through it: printing them takes gigabytes for a worldspace.
+    /// </summary>
+    private static IMajorRecordGetter WithoutChildren(IMajorRecordGetter record) => record switch
+    {
+        ICellGetter cell => cell.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, NavigationMeshes = false, Landscape = false }),
+        IWorldspaceGetter world => world.DeepCopy(new Worldspace.TranslationMask(true) { TopCell = false, SubCells = false }),
+        IDialogTopicGetter topic => topic.DeepCopy(new DialogTopic.TranslationMask(true) { Responses = false }),
+        _ => record,
+    };
+
     private static Dictionary<string, IReadOnlyList<string>> Fields(IMajorRecordGetter record)
     {
         var builder = new StructuredStringBuilder();
-        ((IPrintable)record).Print(builder);
+        ((IPrintable)WithoutChildren(record)).Print(builder);
         var fields = new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal);
         string? current = null;
         var content = new List<string>();

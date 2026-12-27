@@ -19,7 +19,9 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 - **Tout le château est installé en Transylvanie** : l'original y laisse 12 des 15 portes extérieures sans destination.
   Les ponts, leurs ennemis, Leo Belmont et les gardes du château sont en place.
 - **Un aller-retour** : le tome enseigne *Passage to Transylvania*, un pouvoir mineur gratuit.
-- Sans SKSE. Plugin flaggé ESL, trois petits scripts, aucun asset ni script du mod d'origine.
+- **Jamais coincé en Transylvanie** : une pierre devant le château, et le sort de téléportation donné après le boss final,
+  ramènent sur la rive de Solitude. Aucun des deux n'a besoin du tome.
+- Sans SKSE. Plugin flaggé ESL, quelques petits scripts, aucun asset ni script du mod d'origine.
 - Fonctionne avec ou sans [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680), dans
   n'importe quel ordre.
 
@@ -40,8 +42,21 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 3. Lisez-le, puis utilisez le pouvoir : vous arrivez à la porte d'entrée. Au château, il vous ramène là d'où vous
    veniez.
 
-Le pouvoir est refusé en combat. Le sort de téléportation que l'original donne après le boss final est
-inchangé.
+Le pouvoir est refusé en combat.
+
+## En revenir
+
+![Illustration : la pierre de retour, à gauche du pont.](docs/images/stone.jpg)
+*Illustration : la pierre de retour, à gauche du pont.*
+
+| Depuis le château | Vous ramène |
+|---|---|
+| La pierre à gauche du pont, devant la porte : *Return to the Shore of Solitude* | sur la rive de Solitude |
+| *Teleport: Castle Dracula*, le sort que l'original donne après le boss final | sur la rive de Solitude |
+| *Passage to Transylvania*, le pouvoir du tome | là où vous l'avez utilisé, sinon sur la rive de Solitude |
+
+Le sort d'origine ne menait qu'au château : utilisé en Transylvanie, il vous y laissait. Partout ailleurs, il conduit
+toujours au château.
 
 ![Illustration : Leo Belmont attend près de la porte d'entrée.](docs/images/leo.jpg)
 *Illustration : Leo Belmont attend près de la porte d'entrée.*
@@ -56,8 +71,19 @@ inchangé.
 MO2 et Vortex ouvrent un petit installeur avec la bannière du mod et une seule option *Thanks*, cochée et verrouillée :
 rien à choisir, il suffit de valider.
 
-Commencez une nouvelle partie, ou ajoutez le mod à une sauvegarde **avant votre première visite du château**. Si le
-château est déjà parti en Transylvanie dans votre sauvegarde, ce mod ne vous sert à rien.
+Commencez une nouvelle partie, ou ajoutez le mod à une sauvegarde en cours. Le mieux : avant votre première visite du
+château, ou une fois le boss final mort. Entre les deux, les ennemis des ponts sont de retour.
+
+### Recommandé : Dracula's Castle Fix
+
+[Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680) est facultatif, et fonctionne avec ce mod dans n'importe quel ordre. Le mod d'origine a des
+bugs qui n'ont rien à voir avec l'endroit où se dresse le château, et auxquels cette extension ne touche pas :
+
+- des ennemis qui reviennent dans un château terminé, et ceux de la Transylvanie qui ne partent jamais ;
+- des familiers et des gardes impossibles à renvoyer ou à faire attendre ;
+- la musique du château dans tous les donjons.
+
+Vous les auriez aussi sans cette extension. Le Fix s'en occupe.
 
 ## Refontes de Solitude
 

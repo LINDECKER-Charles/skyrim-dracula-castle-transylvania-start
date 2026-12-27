@@ -28,11 +28,12 @@ Each one is a class of `src/TransylvaniaStart/Changes/`, applied in this order b
 | `initial-state` | The marker `4FE88B` and the Solitude interior doors start disabled, the Transylvania ones enabled. The lever that moves the castle is off: it would bring it back over Solitude. |
 | `tower-doors` | 13 outside doors get their destination, both ways, so the climb goes through the same towers in the same order as at Solitude. |
 | `terrace-shortcut` | A small statue named *Stairs*, by the tower door of the Count's terrace, leads down to the hall through a hidden trapdoor. It appears when the Count dies, and replaces the shortcut of the original. |
-| `encounters` | 19 outside enemies and 3 triggers are copied to the same place of the Transylvania castle. The originals follow the marker. |
+| `encounters` | 19 outside enemies and 3 triggers are copied to the same place of the Transylvania castle. The originals follow the marker. Each enemy leaves by itself if it shows up when it should be gone, see [Enemies](#enemies-of-the-outside). |
 | `solitude-cleanup` | 25 other references near Solitude (collision, spiders, effects, rock, chain, stairs, guards) follow the marker too. |
 | `castle-guards` | The two friendly guards stand at the Transylvania entrance once the Count is dead. |
 | `leo` | Leo waits at the front door in Transylvania. A script takes him through the trips he cannot walk. |
 | `passage-spell` | The tome, its forge recipe, and the power it teaches. |
+| `way-out` | The teleport spell of the original leads out of Transylvania, and a stone in front of the castle does too. See [Ways out](#ways-out). |
 | `setup-quest` | Runs once: moves Leo, and brings an existing save to the same state. |
 
 ### Doors
@@ -44,21 +45,41 @@ formula reproduces, within about 80 units, the arrival points of the pairs the a
 ### Passage to Transylvania
 
 A lesser power, without cost, refused in combat. Outside the castle, it drops a marker at the player's feet and travels
-to the front door in Transylvania. From the castle, inside or outside, it travels back to that marker, or to Solitude
-if the player never came through the passage. The script calls `FastTravel`, which moves followers with the player, then
+to the front door in Transylvania. From the castle, inside or outside, it travels back to that marker, or to the shore of
+Solitude if the player never came through the passage. The script (`DCT_Travel`, shared by every way in and out) calls `FastTravel`, which moves followers with the player, then
 `MoveTo` if the player is still in the same place.
 
 The recipe is listed at any forge while the player holds a burned book, until they hold the tome or know the power:
 1 Daedra Heart, 1 Ebony Ingot, 2 Burned Books. No perk is needed.
 
-The teleport spell that the original mod gives after the Count's death is untouched.
+### Ways out
+
+A player who comes with the spell of the original, or who finished the castle before adding this plugin, has no tome.
+
+- **The spell given after the Count's death** (`HO20_TeleportSpellEffect` [1DE944]) only led to the front door, even when
+  used there. Its effect now runs `DCT_TeleportEffectScript`: from Transylvania or from inside the castle, to the shore of
+  Solitude; from anywhere else, to the castle as before. The script of the original is neither edited nor shipped.
+- **The stone** stands on the raised edge of the arrival platform, left of the bridge: in sight on arrival, off the
+  navmesh so that no actor walks into it. It works at any time, in combat too.
+- **The shore marker** is on the ground, 128 units above the sea. The arrival point of the castle's own map marker would not
+  do: it stands on a platform that leaves with the castle, 270 units higher.
+
+None of them depends on the one-shot setup quest, so they work whenever the plugin is added.
+
+### Enemies of the outside
+
+The enable parent of an enemy is not enough: when its cell resets, the game can turn it back on although its parent says
+otherwise. The 19 copies and the 19 originals carry `DCT_CastleEnemy`. Whenever one is loaded, it checks whether it
+should be gone: the Count dead for a copy, the castle in Transylvania for an original. If so, it leaves for a closed cell.
 
 ### What is left alone
 
 - **Landscape and navmeshes.** The plugin contains no `LAND`, `NAVM` or `NAVI` record, see [Limits](#limits).
 - **Scripts of the original.** No `HO20_*` script is edited or shipped, so the plugin does not compete with
-  [Dracula's Castle Fix](https://github.com/LINDECKER-Charles/Skyrim-Dracula-Castle-fix): apart from the cells that carry
-  the references, the two plugins share no record.
+  [Dracula's Castle Fix](https://github.com/LINDECKER-Charles/Skyrim-Dracula-Castle-fix). The two plugins share the cells
+  that carry the references, and the 19 outside enemies of Solitude: whichever loads last, those stay away.
+- **The bugs of the original that have nothing to do with where the castle stands**: enemies back in the finished castle,
+  Transylvania's own enemies, familiars, guards, music. Dracula's Castle Fix takes care of them.
 - **Quest texts.** The journal entries of stages 5 and 50 and one objective of Leo's quest still mention the marsh near
   Solitude.
 
@@ -79,6 +100,7 @@ The teleport spell that the original mod gives after the Count's death is untouc
 
 - a visible door of the castle without destination, or whose destination does not lead back;
 - an arrival point or an actor that is not on a walkable triangle of its navmesh;
+- a shore marker outside Tamriel or under the sea, a return stone on the way of the actors or far from the arrival;
 - anything of the castle still active near Solitude, before or after the Count's death (exceptions are listed with
   their reason in `SolitudeLeftovers.Kept`);
 - an override that changes a field its change does not declare, or changes nothing (ITM);
@@ -99,3 +121,8 @@ On a new game, or with `coc` from the main menu. `xx` is the index of `DraculasC
    the bridges.
 6. **After the Count's death.** The statue named *Stairs* on the terrace leads down to the hall, the enemies are gone, and the two
    guards stand at the entrance.
+7. **Stone.** On arrival in Transylvania, the stone is left of the bridge, in a blue light. Its prompt reads *Return to the
+   Shore of Solitude*: activate it, arrival on dry land across from the docks.
+8. **Original spell.** `player.addspell xx1DE945`. In Skyrim, it leads to the front door; there, and inside the castle, to
+   the shore. Try it on a save where the Count is dead before the plugin is added.
+9. **Enemies.** With the Count dead, spend 31 days elsewhere, then go through the bridges again: nobody attacks.

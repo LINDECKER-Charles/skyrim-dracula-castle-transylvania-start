@@ -17,6 +17,7 @@ internal static class NewForms
     public static readonly FormKey PassageTome = N(0x803);
     public static readonly FormKey PassageRecipe = N(0x804);
     public static readonly FormKey CombatMessage = N(0x805);
+    public static readonly FormKey ReturnStone = N(0x806);
 
     public static readonly FormKey ReturnMarker = N(0x810);
     public static readonly FormKey LeoStartMarker = N(0x811);
@@ -26,6 +27,10 @@ internal static class NewForms
     public static readonly FormKey GuardHome2 = N(0x815);
     public static readonly FormKey Guard1 = N(0x816);
     public static readonly FormKey Guard2 = N(0x817);
+    public static readonly FormKey ShoreMarker = N(0x818);
+    public static readonly FormKey ReturnStoneRef = N(0x819);
+    public static readonly FormKey ReturnStoneLight = N(0x81A);
+    public static readonly FormKey EnemyExileMarker = N(0x81B);
 
     /// <summary>First ID of the Transylvania copies of the encounters (<see cref="EncounterTable"/>), in table order.</summary>
     public const uint FirstEncounter = 0x820;

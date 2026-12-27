@@ -7,7 +7,8 @@ namespace TransylvaniaStart.Changes;
 /// <param name="Source">The Solitude reference, copied then switched off.</param>
 /// <param name="Anchor">Door of the same section: the sections of the two castles are not offset by the same vector.</param>
 /// <param name="Position">Explicit position, where the surroundings differ too much to follow the anchor.</param>
-internal sealed record Encounter(FormKey Source, CastleDoor Anchor, P3Float? Position = null);
+/// <param name="IsTrigger">A quest trigger instead of an enemy.</param>
+internal sealed record Encounter(FormKey Source, CastleDoor Anchor, P3Float? Position = null, bool IsTrigger = false);
 
 /// <summary>
 /// Order fixes the FormKeys of the copies (<see cref="NewForms.Encounter"/>): append only.
@@ -52,10 +53,12 @@ internal static class EncounterTable
         At(0x2B85B4, DoorTable.CountsQuarters),
 
         // Triggers: Leo's quest start, first bridge reached, removal of the hall witches
-        At(0x37F060, DoorTable.Front),
-        At(0x3CAF8F, DoorTable.Hall),
-        At(0x20217E, DoorTable.CountsQuarters),
+        Trigger(0x37F060, DoorTable.Front),
+        Trigger(0x3CAF8F, DoorTable.Hall),
+        Trigger(0x20217E, DoorTable.CountsQuarters),
     ];
 
     private static Encounter At(uint source, CastleDoor anchor, P3Float? position = null) => new(Forms.D(source), anchor, position);
+
+    private static Encounter Trigger(uint source, CastleDoor anchor) => new(Forms.D(source), anchor, IsTrigger: true);
 }

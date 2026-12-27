@@ -26,6 +26,7 @@ internal static class Forms
     public static readonly FormKey TeleportOutEffect = S(0x102731);
     public static readonly FormKey TeleportInEffect = S(0x102730);
     public static readonly FormKey TeleportIdle = S(0x07DDAB);
+    public static readonly FormKey BlueLight = S(0x0137D9);
 
     /// <summary>XMarkerHeading by the entrance of the Winking Skeever.</summary>
     public static readonly FormKey WinkingSkeeverMarker = S(0x10C073);
@@ -53,7 +54,12 @@ internal static class Forms
 
     // Arrival points
     public static readonly FormKey TransylvaniaFrontMarker = D(0x4B1C17);
-    public static readonly FormKey SolitudeTravelMarker = D(0x304CCA);
+
+    /// <summary>Effect of the teleport spell given after the Count's death.</summary>
+    public static readonly FormKey TeleportEffect = D(0x1DE944);
+
+    /// <summary>aaaSpookHolding: the author's holding cell, without door.</summary>
+    public static readonly FormKey HoldingCell = D(0x1F2D90);
 
     // Shortcut from the Count's terrace down to the entrance hall
     public static readonly FormKey HallTrapdoor = D(0x28621D);

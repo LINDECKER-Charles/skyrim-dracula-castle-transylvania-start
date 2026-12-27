@@ -31,6 +31,7 @@ public class TablesTests
         Assert.True(EslRange.Contains(NewForms.Encounter(EncounterTable.All.Count - 1).ID));
         Assert.Equal(Forms.D(0x262A71), EncounterTable.All[0].Source);
         Assert.Equal(Forms.D(0x20217E), EncounterTable.All[^1].Source);
+        Assert.Equal(19, EncounterTable.All.Count(e => !e.IsTrigger));
     }
 
     [Fact]

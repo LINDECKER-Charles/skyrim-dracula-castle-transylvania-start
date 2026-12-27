@@ -1,7 +1,8 @@
 # Page Nexus Mods
 
 En ligne : mod [`205248`](https://www.nexusmods.com/skyrimspecialedition/mods/205248). Les textes à coller sont en anglais, dans
-les fichiers de ce dossier. Aucune CI n'écrit sur cette page : fichier, description et prérequis se mettent à jour à la main.
+les fichiers de ce dossier. La CI envoie le fichier et son changelog (« Versions suivantes ») ; description, images et prérequis
+se mettent à jour à la main.
 
 ## Champs
 
@@ -49,6 +50,36 @@ Crédits à saisir :
 ayrasci (and thedarkone1047): Dracula's Castle (nexusmods.com/skyrimspecialedition/mods/53976), the mod this add-on requires. "Feel free to make patches that require this file."
 Bullseye55: the idea, and the burned books of the recipe.
 ```
+
+## Contrôles hors ligne
+
+```
+python -m release.nexus check --version 1.2.0     # déclaration, descriptions, changelog, texte de la page
+python -m release.nexus preview --version 1.2.0   # aperçu HTML autonome (work/nexus-preview/index.html)
+```
+
+## Configuration GitHub
+
+Le workflow `Nexus Mods` (`.github/workflows/nexus.yml`) ne part que de `main` et seulement si :
+
+- l'environnement `nexus-mods` existe, ouvert à la seule branche `main`, sans relecteur requis. Le restreindre **avant** de
+  poser `NEXUS_PUBLISH` : sinon GitHub le crée sans restriction au premier run ;
+- il porte le secret `NEXUS_API_KEY`, la clé d'API personnelle du compte Nexus, tirée du coffre du mainteneur et jamais
+  écrite dans une commande ;
+- la **variable de dépôt** (pas d'environnement) `NEXUS_PUBLISH` vaut `true` : toute autre valeur coupe l'envoi sans
+  toucher au code.
+
+## Versions suivantes
+
+1. Relever `PatchVersion.Current`, lancer `build`, commiter `dist/`, dater la section de la version dans
+   `.github/CHANGELOG.md`, fusionner sur `main`.
+2. La CI publie la release GitHub `v<version>`, puis `nexus.yml` en télécharge l'archive, contrôle son SHA-256 et l'envoie
+   sur Nexus. La version précédente est archivée, la version du mod mise à jour, les lignes du changelog ajoutées et les
+   prérequis reportés depuis la version précédente.
+3. Relire les avertissements du run : quarantaine antivirus, ou prérequis à vérifier à la main.
+
+Une version déjà sur Nexus ne repart jamais et une version plus basse est refusée. Après un échec, le prochain push sur
+`main` réessaie ; sinon : `gh workflow run nexus.yml --ref main -f version=<version>`.
 
 ## Avant de publier
 

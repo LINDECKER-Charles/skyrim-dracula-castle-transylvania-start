@@ -79,4 +79,12 @@ The version has a single source: `PatchVersion.Current` in `src/TransylvaniaStar
 3. Merge to `main`. CI builds, tests and packages, then creates the GitHub release `v<version>` with the archive, its
    checksums and the notes. If the tag already exists, CI fails when `dist/` no longer has the content of the release.
 
-The Nexus Mods page is updated by hand, from the archive of the GitHub release: see [`docs/nexus/`](../docs/nexus/).
+4. Once the release exists, the `nexus` job calls `.github/workflows/nexus.yml` (environment `nexus-mods`, secret
+   `NEXUS_API_KEY`), which downloads the archive of the release, checks its SHA-256 and adds it to the file declared in
+   `release/nexus.json`, with the changes of the version. A version already on Nexus is never sent twice, a lower one is
+   refused and a pre-release is never sent. A version that did not make it is retried by the next push to `main`, or by
+   hand: `gh workflow run nexus.yml --ref main -f version=<version>`. The repository variable `NEXUS_PUBLISH` turns this
+   off when it is not `true`.
+
+The text, the images and the requirements of the page stay manual: see [`docs/nexus/`](../docs/nexus/). Its texts are
+checked offline by `python -m release.nexus check --version <version>`, on every pull request too.

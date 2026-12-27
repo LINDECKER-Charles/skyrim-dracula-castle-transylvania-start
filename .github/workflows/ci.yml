@@ -2,7 +2,7 @@ name: CI
 
 # Every push and pull request builds, tests and packages. On main, the version of PatchVersion.Current is published as
 # the GitHub release v<version>, with the archive this run built from the committed dist/ folder, once its section of
-# .github/CHANGELOG.md is dated and its tag does not exist yet.
+# .github/CHANGELOG.md is dated and its tag does not exist yet, then sent to Nexus Mods (nexus.yml).
 on:
   push:
     branches: [main]
@@ -19,6 +19,8 @@ concurrency:
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
+  # The Windows runner prints in cp1252 by default: the Nexus check prints UTF-8 text.
+  PYTHONUTF8: 1
 
 jobs:
   # Read-only token: tests and packaging run third-party code (NuGet packages and their MSBuild targets).
@@ -74,6 +76,20 @@ jobs:
           $released = ./release/notes.ps1 -Version $env:VERSION -Path artifacts/release-notes.md
           "released=$released" >> $env:GITHUB_OUTPUT
 
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: release/.python-version
+
+      - name: Test the Nexus Mods checks and publisher
+        run: python -m unittest discover --start-directory release/tests --top-level-directory .
+
+      # Offline: a page text or a version that Nexus would refuse fails here, on its pull request. A version whose
+      # CHANGELOG.md section is still Unreleased is only a warning (exit code 0); every other fault fails the step.
+      - name: Check the Nexus Mods page
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python -m release.nexus check --version $env:VERSION
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: transylvania-start
@@ -92,6 +108,9 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # create the tag and the release
+    outputs:
+      # true when the GitHub release of this version exists, just created or already there; false while Unreleased.
+      published: ${{ steps.tag.outputs.published }}
     # One publication at a time: a later run of the same version finds its tag and stops.
     concurrency:
       group: release
@@ -132,7 +151,8 @@ jobs:
         working-directory: release
         run: sha256sum --check --strict SHA256SUMS.txt
 
-      # The tag exists: dist/ must not have changed under the same version, or the archive of the release would no longer be what main builds. Compared by content, entry after entry: the bytes of a zip
+      # The tag exists: dist/ must not have changed under the same version, or the archive of the release (and of
+      # Nexus Mods) would no longer be what main builds. Compared by content, entry after entry: the bytes of a zip
       # depend on the .NET runtime of the runner.
       - name: Same content as the release
         if: steps.tag.outputs.published == 'true' && steps.tag.outputs.new != 'true'
@@ -185,3 +205,19 @@ jobs:
           case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
           gh release create "$TAG" release/*.zip release/SHA256SUMS.txt "${prerelease[@]}" \
             --target "$GITHUB_SHA" --title "$TAG" --notes-file release/release-notes.md
+
+  # Sends the archive of the release to Nexus Mods. While PatchVersion.Current stays the version concerned, every push
+  # to main retries a version that did not make it (otherwise: workflow_dispatch of nexus.yml). Nothing while the
+  # version is Unreleased (no release yet) nor for a SemVer pre-release (it would replace the main version of the page).
+  nexus:
+    needs: [build, release]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.release.outputs.published == 'true'
+      && !contains(needs.build.outputs.version, '-')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/nexus.yml
+    with:
+      version: ${{ needs.build.outputs.version }}
+    # Without it, the called job does not see the secret of its environment (nexus-mods): the repository has no other.
+    secrets: inherit

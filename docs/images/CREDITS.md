@@ -20,6 +20,7 @@ contains none of these images.
 | `tome.jpg` | 1920x1080 | the tome and its ingredients, laid on the table of the forge of Solitude for the picture |
 | `power.jpg` | 1920x1080 | the tome, and the text of the power, which the plugin holds, in a drawn frame |
 | `entrance.jpg` | 1920x1080 | the front door |
+| `stone.jpg` | 1920x1080 | the return stone, left of the bridge |
 | `leo.jpg` | 1920x1080 | Leo Belmont by the front door |
 | `bridges.jpg` | 1920x1080 | the towers, each bridge and its enemies |
 | `enemies.jpg` | 1920x1080 | two enemies in front of a tower door |

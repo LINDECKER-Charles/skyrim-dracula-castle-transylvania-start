@@ -20,7 +20,9 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 - **The whole castle is set up in Transylvania**: the original leaves 12 of the 15 outside doors there without destination.
   The bridges, their enemies, Leo Belmont and the castle guards are in place.
 - **A way in and out**: the tome teaches *Passage to Transylvania*, a lesser power without cost.
-- No SKSE needed. ESL-flagged plugin, three small scripts, no asset or script of the original mod.
+- **Never stuck in Transylvania**: a stone in front of the castle, and the teleport spell given after the final boss, take
+  you back to the shore of Solitude. Neither needs the tome.
+- No SKSE needed. ESL-flagged plugin, a few small scripts, no asset or script of the original mod.
 - Works with or without [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680), in any order.
 
 ![Illustration: the shore of Solitude, with Dracula's Castle alone and with this add-on.](docs/images/solitude.jpg)
@@ -38,7 +40,21 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 2. Make *Spell Tome: Passage to Transylvania*: 1 Daedra Heart, 1 Ebony Ingot, 2 Burned Books. No perk needed.
 3. Read it, then use the power: you arrive at the front door. Used at the castle, it takes you back to where you left.
 
-The power is refused in combat. The teleport spell that the original mod gives after the final boss is unchanged.
+The power is refused in combat.
+
+## Getting back
+
+![Illustration: the return stone, left of the bridge.](docs/images/stone.jpg)
+*Illustration: the return stone, left of the bridge.*
+
+| From the castle | Takes you to |
+|---|---|
+| The stone left of the bridge, in front of the door: *Return to the Shore of Solitude* | the shore of Solitude |
+| *Teleport: Castle Dracula*, the spell the original mod gives after the final boss | the shore of Solitude |
+| *Passage to Transylvania*, the power of the tome | where you used it, or the shore of Solitude |
+
+The original spell only led to the castle: used in Transylvania, it left you there. Anywhere else, it still takes you to the
+castle.
 
 ![Illustration: Leo Belmont waits by the front door.](docs/images/leo.jpg)
 *Illustration: Leo Belmont waits by the front door.*
@@ -52,8 +68,19 @@ The power is refused in combat. The teleport spell that the original mod gives a
 MO2 and Vortex open a small installer with the banner of the mod and a single *Thanks* option, ticked and locked: there is
 nothing to choose, just confirm.
 
-Start a new game, or add it to a save **before your first visit to the castle**. If the castle has already moved to
-Transylvania in your save, you do not need this mod.
+Start a new game, or add it to a save in progress. Best before your first visit to the castle, or once the final boss is
+dead: in between, the enemies of the bridges are back.
+
+### Recommended: Dracula's Castle Fix
+
+[Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680) is optional, and works with this mod in any order. The original mod has bugs that have nothing
+to do with where the castle stands, and that this add-on leaves alone:
+
+- enemies that come back in a finished castle, and those of Transylvania that never leave;
+- familiars and guards that cannot be dismissed or told to wait;
+- castle music heard in every dungeon.
+
+You would meet them without this add-on too. The Fix takes care of them.
 
 ## Solitude overhauls
 
@@ -93,7 +120,7 @@ dotnet test --solution TransylvaniaStart.slnx
 | Path | Content |
 |---|---|
 | `src/TransylvaniaStart/` | the generator (C#): changes, geometry, verification, MO2 and game detection, packaging |
-| `src/Papyrus/` | sources of the three scripts |
+| `src/Papyrus/` | sources of the scripts |
 | `tests/` | unit tests, on synthetic plugins (no game data needed) |
 | `dist/` | the mod folder, as published |
 | `docs/` | design notes, images, texts of the Nexus page |

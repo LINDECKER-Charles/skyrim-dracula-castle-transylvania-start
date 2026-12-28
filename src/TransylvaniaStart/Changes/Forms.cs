@@ -14,6 +14,7 @@ internal static class Forms
 
     // Skyrim.esm
     public static readonly FormKey Tamriel = S(0x00003C);
+    public static readonly FormKey PlayerRef = S(0x000014);
     public static readonly FormKey XMarkerHeading = S(0x000034);
     public static readonly FormKey VoiceEquipSlot = S(0x025BEE);
     public static readonly FormKey ForgeKeyword = S(0x088105);

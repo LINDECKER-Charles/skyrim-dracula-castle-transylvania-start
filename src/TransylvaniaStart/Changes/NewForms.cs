@@ -18,6 +18,7 @@ internal static class NewForms
     public static readonly FormKey PassageRecipe = N(0x804);
     public static readonly FormKey CombatMessage = N(0x805);
     public static readonly FormKey ReturnStone = N(0x806);
+    public static readonly FormKey TomeListener = N(0x807);
 
     public static readonly FormKey ReturnMarker = N(0x810);
     public static readonly FormKey LeoStartMarker = N(0x811);

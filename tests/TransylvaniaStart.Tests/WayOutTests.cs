@@ -33,6 +33,7 @@ public partial class WayOutTests
     [InlineData("DCT_CastleEnemy", "Exile", "GoneWhenDisabled", "GoneWhenEnabled")]
     [InlineData("DCT_TeleportEffectScript", "CastleMarker", "ShoreMarker")]
     [InlineData("DCT_ReturnStoneScript", "ShoreMarker")]
+    [InlineData("DCT_TomeListener", "Passage", "Story", "Tome")]
     [InlineData("DCT_PassageEffectScript", "CastleMarker", "CombatMessage", "FallbackMarker", "ReturnMarker")]
     public void The_scripts_declare_the_properties_that_the_plugin_fills(string script, params string[] properties) =>
         Assert.Equal(properties, Property().Matches(Source(script)).Select(m => m.Groups[1].Value).Order());

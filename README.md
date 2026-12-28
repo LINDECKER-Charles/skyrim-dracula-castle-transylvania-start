@@ -9,14 +9,15 @@
 
 An add-on for [Dracula's Castle](https://www.nexusmods.com/skyrimspecialedition/mods/53976) by ayrasci (v2b), for Skyrim
 Special Edition and Anniversary Edition. The castle stands in Transylvania from the start, instead of off the Solitude
-docks until the final boss is dead. A spell tome, made at any forge, takes you there and back.
+docks until the final boss is dead. Loot the spell tome from a vampire near Solitude or make it at a forge to travel there and back.
 
 Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 [releases](https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases).
 
 ## Features
 
-- **Nothing of the castle at Solitude**: no building, enemy, trigger or invisible wall, before or after the final boss.
+- **Two patrols at Solitude** roam the former castle site opposite the docks. Each has one vampire and two death
+  hounds. The castle and its invisible walls are gone.
 - **The whole castle is set up in Transylvania**: the original leaves 12 of the 15 outside doors there without destination.
   The bridges, their enemies, Leo Belmont and the castle guards are in place.
 - **A way in and out**: the tome teaches *Passage to Transylvania*, a lesser power without cost.
@@ -33,14 +34,26 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 
 ## Getting there
 
+![A vampire with two death hounds opposite the Solitude docks.](docs/images/patrol.jpg)
+*One of the two patrols added in 1.3.0. The vampire carries the tome.*
+
+There are two ways to get *Spell Tome: Passage to Transylvania*.
+
+- **On the shore opposite the Solitude docks**, loot either patrol's vampire. Each carries one copy.
+- **At any forge**, combine 1 Daedra Heart, 1 Ebony Ingot and 2 Burned Books. No perk needed. The recipe appears
+  when you have a Burned Book and neither the tome nor its power.
+
 ![Illustration: the tome and what it is made of.](docs/images/tome.jpg)
 *Illustration: the tome and what it is made of.*
 
-1. Pick up a Burned Book: the recipe appears at every forge while you hold one.
-2. Make *Spell Tome: Passage to Transylvania*: 1 Daedra Heart, 1 Ebony Ingot, 2 Burned Books. No perk needed.
-3. Read it, then use the power: you arrive at the front door. Used at the castle, it takes you back to where you left.
+As soon as you get the tome, *A Horrible Night to Have a Curse* asks you to travel to Transylvania and meet
+Leo Belmont. Read the tome, use the power and speak to Leo at the gates. Accepting or declining his request
+completes this objective. If you have already answered Leo, getting the book leaves your progress alone.
 
 The power is refused in combat.
+
+![Travel to Transylvania and meet Leo Belmont at the castle gates.](docs/images/journal.jpg)
+*The new objective in a reconstruction of the SkyUI journal. SkyUI is optional.*
 
 ## Getting back
 
@@ -71,6 +84,9 @@ nothing to choose, just confirm.
 Start a new game, or add it to a save in progress. Best before your first visit to the castle, or once the final boss is
 dead: in between, the enemies of the bridges are back.
 
+**Updating from 1.2.0** — Replace the previous version and keep the same load order. When you load your save,
+the quest checks for the tome or the learned power. If you have already answered Leo, your progress stays intact.
+
 ### Recommended: Dracula's Castle Fix
 
 [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680) is optional, and works with this mod in any order. The original mod has bugs that have nothing
@@ -91,7 +107,6 @@ may need its own patch.
 
 ## Limitations
 
-- Leo's quest and two journal entries still mention the marsh near Solitude.
 - The newly connected tower doors have no link on the navmeshes: an actor does not find its way through them alone.
 - Made for Dracula's Castle **v2b** only. The build fails if the data differs.
 
@@ -99,8 +114,8 @@ Each change, its reason and its in-game check are in [docs/DESIGN.md](docs/DESIG
 
 ## Images
 
-The pictures are renders, not in-game screenshots: places of the game and of the castle, assembled in Blender from the files of the game and of
-Dracula's Castle. Sources and credits: [docs/images/CREDITS.md](docs/images/CREDITS.md).
+The illustrations combine Blender renders of Skyrim and Dracula's Castle with a reconstruction of the quest journal.
+See the [sources and credits](docs/images/CREDITS.md).
 
 ## Building from source
 

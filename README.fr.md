@@ -6,16 +6,16 @@
 
 Une extension de [Dracula's Castle](https://www.nexusmods.com/skyrimspecialedition/mods/53976) d'ayrasci (v2b), pour
 Skyrim Special Edition et Anniversary Edition. Le château se dresse en Transylvanie dès le début, au lieu de rester au
-large des quais de Solitude jusqu'à la mort du boss final. Un tome de sort, fabriqué à n'importe quelle forge, y conduit
-et en ramène.
+large des quais de Solitude jusqu'à la mort du boss final. Le tome qui permet l'aller-retour se récupère sur une
+vampire près des quais ou se fabrique à la forge.
 
 Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 [releases](https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases).
 
 ## Ce que fait le mod
 
-- **Plus rien du château à Solitude** : ni bâtiment, ni ennemi, ni déclencheur, ni mur invisible, avant comme après le
-  boss final.
+- **Deux patrouilles à Solitude** parcourent la rive face aux quais, à l'ancien emplacement du château.
+  Chacune se compose d'une vampire et de deux chiens de mort. Le château et ses murs invisibles ont disparu.
 - **Tout le château est installé en Transylvanie** : l'original y laisse 12 des 15 portes extérieures sans destination.
   Les ponts, leurs ennemis, Leo Belmont et les gardes du château sont en place.
 - **Un aller-retour** : le tome enseigne *Passage to Transylvania*, un pouvoir mineur gratuit.
@@ -33,16 +33,26 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 
 ## S'y rendre
 
+![Une vampire et ses deux chiens de la mort face aux quais de Solitude.](docs/images/patrol.jpg)
+*L’une des deux patrouilles ajoutées en 1.3.0. La vampire porte le tome.*
+
+Deux façons d'obtenir *Spell Tome: Passage to Transylvania* sont disponibles.
+
+- **Sur la rive de Solitude**, fouillez la vampire de l'une des deux patrouilles. Chacune porte un exemplaire.
+- **À n'importe quelle forge**, combinez 1 cœur de Daedra, 1 lingot d'ébonite et 2 livres brûlés, sans talent requis.
+  La recette apparaît dès le premier livre brûlé si vous n'avez ni le tome ni son pouvoir.
+
 ![Illustration : le tome et ses ingrédients.](docs/images/tome.jpg)
 *Illustration : le tome et ses ingrédients.*
 
-1. Ramassez un livre brûlé (*Burned Book*) : la recette apparaît à toutes les forges tant que vous en portez un.
-2. Fabriquez *Spell Tome: Passage to Transylvania* : 1 cœur de Daedra, 1 lingot d'ébonite, 2 livres brûlés. Aucun
-   talent requis.
-3. Lisez-le, puis utilisez le pouvoir : vous arrivez à la porte d'entrée. Au château, il vous ramène là d'où vous
-   veniez.
+Dès que le tome rejoint votre inventaire, la quête *A Horrible Night to Have a Curse* vous invite à aller en
+Transylvanie rencontrer Leo Belmont. Lisez le tome, utilisez le pouvoir et parlez à Leo à la porte du château.
+Accepter ou refuser de l'aider valide cette étape. Si vous avez déjà répondu à Leo, la quête conserve votre progression.
 
 Le pouvoir est refusé en combat.
+
+![Aller en Transylvanie et rencontrer Leo Belmont à la porte du château.](docs/images/journal.jpg)
+*Reconstitution du journal de quête avec le nouvel objectif. SkyUI reste facultatif.*
 
 ## En revenir
 
@@ -74,6 +84,10 @@ rien à choisir, il suffit de valider.
 Commencez une nouvelle partie, ou ajoutez le mod à une sauvegarde en cours. Le mieux : avant votre première visite du
 château, ou une fois le boss final mort. Entre les deux, les ennemis des ponts sont de retour.
 
+**Mise à jour depuis la 1.2.0** — Remplacez la version précédente et conservez l’ordre de chargement.
+Au chargement de la sauvegarde, la quête vérifie si vous possédez le tome ou connaissez déjà le pouvoir.
+Si vous avez déjà répondu à Leo, vous conservez votre progression.
+
 ### Recommandé : Dracula's Castle Fix
 
 [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680) est facultatif, et fonctionne avec ce mod dans n'importe quel ordre. Le mod d'origine a des
@@ -94,7 +108,6 @@ elle peut demander son propre patch.
 
 ## Limites
 
-- La quête de Leo et deux entrées du journal parlent encore du marais près de Solitude.
 - Les portes de tours nouvellement reliées n'ont pas de lien sur les navmeshes : un personnage ne trouve pas seul son
   chemin au travers.
 - Prévu pour Dracula's Castle **v2b** uniquement. La génération échoue si les données diffèrent.
@@ -103,8 +116,8 @@ Chaque modification, sa raison et son contrôle en jeu : [docs/DESIGN.md](docs/D
 
 ## Images
 
-Les images sont des rendus, pas des captures en jeu : des lieux du jeu et du château, assemblés dans Blender à partir des fichiers du jeu et de
-Dracula's Castle. Sources et crédits : [docs/images/CREDITS.md](docs/images/CREDITS.md).
+Les illustrations associent des rendus Blender de Skyrim et de Dracula's Castle à une reconstitution du journal de quête.
+Consultez les [sources et crédits](docs/images/CREDITS.md).
 
 ## Générer depuis les sources
 

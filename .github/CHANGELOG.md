@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-28
+
+### Added
+
+- Two vampires patrol the former castle site opposite the Solitude docks. Each travels with two death hounds and
+  carries one copy of *Spell Tome: Passage to Transylvania*.
+- Crafting or picking up the tome opens *A Horrible Night to Have a Curse* with a new objective to travel to
+  Transylvania and meet Leo Belmont. Both replies to Leo complete the introduction.
+
+### Changed
+
+- Leo waits by the gate until you answer him. His journal entries now refer to the castle in Transylvania.
+- On existing saves, the new introduction checks for an unread tome or a learned power when you load.
+  If you have already answered Leo, your quest progress stays intact.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added
@@ -51,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The enemies of the bridges, their triggers, the two friendly guards and Leo Belmont are in Transylvania.
 - A small statue named *Stairs* on the Count's terrace leads down to the hall once he is dead.
 
+[1.3.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.3.0
 [1.2.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.2.0
 [1.1.1]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.1.1
 [1.1.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.1.0

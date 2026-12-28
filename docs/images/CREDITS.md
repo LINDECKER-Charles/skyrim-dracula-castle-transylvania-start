@@ -16,6 +16,8 @@ contains none of these images.
 | `nexus-header.jpg` | 1300x372 | the view of the banner, no title |
 | `castle.jpg` | 1920x1080 | the castle in its mountains |
 | `solitude.jpg` | 1920x1080 | the shore of Solitude with the castle of the original, and without it |
+| `patrol.jpg` | 1920x1080 | a vampire with two Dawnguard death hounds opposite the docks |
+| `journal.jpg` | 1920x1080 | the first quest objective in a reconstructed SkyUI journal over the shore render |
 | `steps.jpg` | 1920x1080 | the tome with its ingredients, the tome, the front door |
 | `tome.jpg` | 1920x1080 | the tome and its ingredients, laid on the table of the forge of Solitude for the picture |
 | `power.jpg` | 1920x1080 | the tome, and the text of the power, which the plugin holds, in a drawn frame |
@@ -29,8 +31,8 @@ contains none of these images.
 
 **What differs from the game.** The renderer is Blender's Cycles, not the game's engine: light bounces, materials are
 approximated, and there are no particles, animated effects or weather. The night sky, the mist, the sea and some
-fill lights are added; the lights the castle's author placed are kept, at an adjusted strength. Actors hold the first
-frame of their idle animation.
+fill lights are added. The castle lights use adjusted strengths. Castle actors hold the first frame of their idle
+animation. The patrol is posed in motion. The vampire's red armour illustrates one possible outfit.
 
 ## Dracula's Castle (ayrasci and thedarkone1047)
 
@@ -71,7 +73,12 @@ requires and links the original; they will be changed or removed if ayrasci, or 
 Skyrim, The Elder Scrolls and Bethesda are trademarks of ZeniMax Media Inc. and its affiliates. This project is not
 affiliated with them, nor with Konami; none of their logos appears in any image.
 
-**Typeface.** The text is set in Bahnschrift, a font of Windows: no font file is stored in this repository.
+**Journal.** The preview recreates the [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604)
+journal from a local installation. Its quest entry and objective come from the generated plugin. The time and
+neighbouring quests are illustrative. SkyUI is optional and the patch makes no interface changes.
+
+**Typeface.** The captions use Bahnschrift from Windows. The journal preview uses Futura Condensed from the
+local game interface. No font or interface file is distributed.
 
 **Emblem.** The castle in a crescent moon was modelled for this add-on by [`emblem.py`](../../tools/visuals/emblem.py), without
 any file of the game or of the mods. It is not a logo of Dracula's Castle.

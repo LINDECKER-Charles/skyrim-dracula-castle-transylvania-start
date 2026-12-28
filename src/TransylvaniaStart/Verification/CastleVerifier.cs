@@ -13,7 +13,7 @@ internal sealed record CastleReport(IReadOnlyList<string> Problems, int Doors, i
 /// <summary>
 /// Checks the castle as a whole over the final load order, before and after the Count's death: every active door leads
 /// to a door that leads back, no way leads to the empty Solitude site, every arrival point and added actor stands on
-/// walkable ground, nothing of the castle stays active near Solitude, and the way out ends on dry land.
+/// walkable ground, only the new patrols roam the old castle site, and the way out ends on dry land.
 /// </summary>
 internal sealed class CastleVerifier
 {
@@ -59,7 +59,7 @@ internal sealed class CastleVerifier
         CheckDoors(countDead, "Comte mort");
         CheckSolitude(countAlive, "Comte vivant");
         CheckSolitude(countDead, "Comte mort");
-        var actors = CheckActors();
+        var actors = CheckActors(countAlive);
         CheckWayOut();
         return new CastleReport([.. _problems.Distinct()], doors.Doors, doors.Landings, actors);
     }
@@ -120,16 +120,66 @@ internal sealed class CastleVerifier
         }
     }
 
-    private int CheckActors()
+    private int CheckActors(WorldState state)
     {
         var actors = _castleReferences.OfType<IPlacedNpcGetter>().Where(a => a.FormKey.ModKey == _patch).ToList();
-        foreach (var actor in actors)
+        var patrols = ShorePatrolForms.Squads.SelectMany(s => new[] { s.Vampire, s.FirstHound, s.SecondHound }).ToHashSet();
+        foreach (var actor in actors.Where(a => !patrols.Contains(a.FormKey)))
         {
+            if (WorldOf(actor.FormKey) != Forms.Transylvania)
+            {
+                _problems.Add($"acteur du château hors de Transylvanie : {actor.FormKey}.");
+            }
+
             CheckGround(actor.Placement().Position, MaxActorGap, $"acteur {actor.FormKey}");
         }
 
+        CheckPatrols(state);
         CheckGround(_loadOrder.Resolve<IPlacedObjectGetter>(NewForms.LeoStartMarker).Placement().Position, MaxActorGap, "marqueur de Leo");
         return actors.Count + 1;
+    }
+
+    private void CheckPatrols(WorldState state)
+    {
+        var surface = ShorePatrolChange.DryShore(_loadOrder.Resolve<INavigationMeshGetter>(ShorePatrolForms.ShoreMesh));
+        var shore = PositionOf(NewForms.ShoreMarker);
+        foreach (var squad in ShorePatrolForms.Squads)
+        {
+            CheckActor(squad.Vampire, squad.VampireBase, squad.Markers[0], 1);
+            CheckActor(squad.FirstHound, ShorePatrolForms.HoundBase, squad.Vampire, 0);
+            CheckActor(squad.SecondHound, ShorePatrolForms.HoundBase, squad.Vampire, 0);
+            for (var i = 0; i < squad.Markers.Count; i++)
+            {
+                var key = squad.Markers[i];
+                var next = squad.Markers[(i + 1) % squad.Markers.Count];
+                if (!_loadOrder.TryResolve<IPlacedObjectGetter>(key, out var marker)
+                    || marker.Base.FormKey != ShorePatrolForms.PatrolIdleMarker
+                    || marker.LinkedReferences is not [var link] || link.Reference.FormKey != next || !OnShore(marker))
+                {
+                    _problems.Add($"patrouille : étape absente, mal reliée ou hors du rivage ({key}).");
+                }
+            }
+        }
+
+        bool OnShore(IPlacedGetter reference)
+        {
+            var position = reference.Placement().Position;
+            return WorldOf(reference.FormKey) == Forms.Tamriel && state.IsEnabled(reference)
+                && SolitudeSite.Contains(position) && Vectors.HorizontalDistance(position, shore) >= 1024
+                && surface.Closest(position, MaxHeight) is { } ground && Vectors.HorizontalDistance(position, ground) <= MaxActorGap;
+        }
+
+        void CheckActor(FormKey key, FormKey expectedBase, FormKey target, int tomes)
+        {
+            if (!_loadOrder.TryResolve<IPlacedNpcGetter>(key, out var actor) || !OnShore(actor)
+                || actor.Base.FormKey != expectedBase || actor.LinkedReferences is not [var link] || link.Reference.FormKey != target
+                || !_loadOrder.TryResolve<INpcGetter>(expectedBase, out var npc)
+                || (npc.Items?.Where(i => i.Item.Item.FormKey == NewForms.PassageTome).Sum(i => i.Item.Count) ?? 0) != tomes
+                || (tomes == 1 && npc.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.Inventory)))
+            {
+                _problems.Add($"patrouille : acteur, sol, lien ou inventaire incorrect ({key}, {tomes} tome attendu).");
+            }
+        }
     }
 
     private void CheckWayOut()

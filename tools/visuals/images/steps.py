@@ -11,7 +11,7 @@ STEPS = (  # view, part of it that stays, title, line
 
 def render(docs):
     docs.readme("the tome teaches *Passage to Transylvania*, a lesser power without cost.")
-    docs.readme("you arrive at the front door. Used at the castle, it takes you back to where you left.")
+    docs.design("travels to the front door in Transylvania. From the castle, inside or outside, it travels back to that marker")
     c, centres = kit.side_by_side(SIZE, [step[:2] for step in STEPS])
     c.shade([(0, 215), (0.17, 0), (1, 0)])
     c.caption("One tome to get there", "Passage to Transylvania, a lesser power without cost")

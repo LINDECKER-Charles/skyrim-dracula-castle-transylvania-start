@@ -1,7 +1,7 @@
 # Design notes
 
 What the plugin changes, why, and how the generator proves it. FormIDs are object IDs: `4FE88B` is `xx4FE88B` of
-`DraculasCastle.esp`, `0x800` to `0x835` are records of `DraculasCastleTransylvaniaStart.esp`.
+`DraculasCastle.esp`. The add-on assigns fixed IDs in the ranges `0x800–0x835` and `0x900–0x926`.
 
 ## The original mechanism
 
@@ -35,6 +35,24 @@ Each one is a class of `src/TransylvaniaStart/Changes/`, applied in this order b
 | `passage-spell` | The tome, its forge recipe, and the power it teaches. |
 | `way-out` | The teleport spell of the original leads out of Transylvania, and a stone in front of the castle does too. See [Ways out](#ways-out). |
 | `setup-quest` | Runs once: moves Leo, and brings an existing save to the same state. |
+| `passage-quest` | A player inventory event opens the first objective of Leo's original quest. Either answer at the gate completes it. |
+| `shore-patrols` | Two vampires patrol the former castle site with two death hounds each. Only their leaders carry the tome. |
+
+### The patrols and Leo's introduction
+
+The two leaders follow separate loops of four linked patrol markers on the dry part of navmesh `258718` in
+Tamriel. Each hound follows its own leader and switches to a local sandbox package when she dies. The six new
+references use three local actor bases with inherited traits. Only the two vampire bases receive the extra inventory
+item `803`. They keep the game's respawn rules. The encounters remain independent of the Count's death.
+
+The forge and both inventories use the same book. A filtered player alias on a separate start-enabled quest
+(`807`) handles acquisition before reading. On load it also checks for an existing tome or learned power.
+The listener retires once the introduction is displayed or the player has already advanced.
+
+The starting dialogue of `HO20_KatsenbergFollowQuest` checks for stage 1 exactly. That stage now has a journal
+entry and objective 1 pointing at Leo through a dedicated alias, leaving the follower alias untouched. His waiting
+package covers stages 0 and 1. Stage fragments at 5 (decline) and 10 (accept) complete the introduction while
+the original dialogue handles the inn and recruitment. The journal entries at 5 and 50 reflect the new location.
 
 ### Doors
 
@@ -80,8 +98,6 @@ should be gone: the Count dead for a copy, the castle in Transylvania for an ori
   that carry the references, and the 19 outside enemies of Solitude: whichever loads last, those stay away.
 - **The bugs of the original that have nothing to do with where the castle stands**: enemies back in the finished castle,
   Transylvania's own enemies, familiars, guards, music. Dracula's Castle Fix takes care of them.
-- **Quest texts.** The journal entries of stages 5 and 50 and one objective of Leo's quest still mention the marsh near
-  Solitude.
 
 ## Limits
 
@@ -101,6 +117,7 @@ should be gone: the Count dead for a copy, the castle in Transylvania for an ori
 - a visible door of the castle without destination, or whose destination does not lead back;
 - an arrival point or an actor that is not on a walkable triangle of its navmesh;
 - a shore marker outside Tamriel or under the sea, a return stone on the way of the actors or far from the arrival;
+- a misplaced patrol, a broken link between a hound, its leader or a patrol stop, or an incorrect tome count;
 - anything of the castle still active near Solitude, before or after the Count's death (exceptions are listed with
   their reason in `SolitudeLeftovers.Kept`);
 - an override that changes a field its change does not declare, or changes nothing (ITM);
@@ -110,13 +127,18 @@ should be gone: the Count dead for a copy, the castle in Transylvania for an ori
 
 On a new game, or with `coc` from the main menu. `xx` is the index of `DraculasCastle.esp`.
 
-1. **Solitude.** Walk along the shore opposite the docks: no castle, no invisible wall, no enemy of the castle.
+1. **Solitude.** Walk along the shore opposite the docks. Look for two distinct groups of one vampire and two
+   death hounds. Watch a full circuit, kill one vampire, check that her hounds stay local after combat, then loot
+   one tome from her and none from the hounds. Check objective 1 before reading. Take the other copy and reload
+   to check that the objective appears only once.
 2. **Tome.** `player.additem 0e3cb7 2`, `player.additem 03ad5b 1`, `player.additem 05ad9d 1`, then use a forge: the
-   tome is under its own name. Read it, equip the power.
+   tome is under its own name. Use a separate save without the tome or power. Check objective 1 before reading.
+   Read the tome, then equip the power.
 3. **Passage.** Use the power outdoors: arrival in front of the castle. Use it again: back to the departure point. Try
    once from an interior, and once with a follower.
 4. **Leo.** On first arrival, he waits by the front door. Accept, then cross the first bridge: he follows. On another
-   save, refuse: he leaves for the Winking Skeever.
+   save, refuse: he leaves for the Winking Skeever. Both replies must complete objective 1. Taking another tome
+   after either reply must leave the quest alone. Also try upgrading with an unread tome or the power already learned.
 5. **Climb.** Go through the six bridges up to the Count: every door opens on the next tower, and the enemies stand on
    the bridges.
 6. **After the Count's death.** The statue named *Stairs* on the terrace leads down to the hall, the enemies are gone, and the two

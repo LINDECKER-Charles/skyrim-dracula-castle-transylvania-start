@@ -55,8 +55,8 @@ Bullseye55: the idea, and the burned books of the recipe.
 ## Contrôles hors ligne
 
 ```
-python -m release.nexus check --version 1.2.0     # déclaration, descriptions, changelog, texte de la page
-python -m release.nexus preview --version 1.2.0   # aperçu HTML autonome (work/nexus-preview/index.html)
+python -m release.nexus check --version 1.3.0     # déclaration, descriptions, changelog, texte de la page
+python -m release.nexus preview --version 1.3.0   # aperçu HTML autonome (work/nexus-preview/index.html)
 ```
 
 ## Configuration GitHub

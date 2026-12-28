@@ -18,7 +18,7 @@ internal sealed class LeoChange : IChange
     public string Title => "Leo Belmont devant la porte du château de Transylvanie";
 
     public IReadOnlyList<ExpectedChange> Expected { get; } =
-        [new(Forms.LeoRef, "VirtualMachineAdapter"), new(Forms.LeoStartPackage, "Data")];
+        [new(Forms.LeoRef, "VirtualMachineAdapter"), new(Forms.LeoStartPackage, "Data", "Conditions")];
 
     public void Apply(PatchContext context)
     {
@@ -39,6 +39,8 @@ internal sealed class LeoChange : IChange
             ("TeleportOutEffect", Forms.TeleportOutEffect)));
 
         var package = context.Patch.Packages.GetOrAddAsOverride(context.LinkCache.Resolve<IPackageGetter>(Forms.LeoStartPackage));
+        // Stage 1 can now last for days before the player reaches the door.
+        HoldUntilMet(package);
         var locations = package.Data.Values.OfType<PackageDataLocation>().ToList();
         Overrides.Require(locations.Count == 1, Id, "le package d'attente de Leo a un seul lieu");
         locations[0].Location = new LocationTargetRadius
@@ -46,5 +48,17 @@ internal sealed class LeoChange : IChange
             Target = new LocationTarget { Link = NewForms.LeoStartMarker.ToLink<IPlacedGetter>() },
             Radius = HoldRadius,
         };
+    }
+
+    internal static void HoldUntilMet(Package package)
+    {
+        if (package.Conditions is not [ConditionFloat { CompareOperator: CompareOperator.EqualTo, ComparisonValue: 0,
+            Data: GetStageConditionData stage } condition] || stage.Quest.Link.FormKey != Forms.LeoQuest)
+        {
+            throw new PatcherException("Condition d'attente de Leo inattendue (étape 0 requise).");
+        }
+
+        condition.CompareOperator = CompareOperator.LessThanOrEqualTo;
+        condition.ComparisonValue = 1;
     }
 }

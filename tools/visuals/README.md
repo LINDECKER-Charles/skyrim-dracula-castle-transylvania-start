@@ -11,6 +11,16 @@ Special Edition and Dracula's Castle, then captioned. Two commands, from anywher
 small and quick into `work/scenes/drafts/`, `--game DIR` names the game folder instead of detecting it. `--only a,b`
 limits `scenes.py` to some shots, `build.py` to some images.
 
+The two 1.3.0 previews are separate from the batch above. Prepare the shore scene and run
+[`patrol.py`](patrol.py) from the repository root to render the two patrols into `work/renders/`.
+
+    python -I tools/visuals/scenes.py --only solitude-after --no-render
+    blender -b --factory-startup --python-exit-code 3 --python tools/visuals/patrol.py -- work/scenes --extract --final
+
+The published `patrol.jpg` uses the east patrol view with a caption. The `journal.jpg` composite places the quest
+entry and objective from `PassageQuestChange.cs` in a reconstruction of the SkyUI journal over the wider view.
+Only the finished journal illustration is versioned. See the [credits](../../docs/images/CREDITS.md).
+
 The emblem on them is modelled apart, and its render is in the repository. Only when it changes:
 
     blender -b --factory-startup --python-exit-code 3 --python tools/visuals/emblem.py -- docs/images

@@ -19,5 +19,7 @@ internal static class ChangeCatalog
         new PassageSpellChange(),
         new WayOutChange(),
         new SetupQuestChange(),
+        new PassageQuestChange(),
+        new ShorePatrolChange(),
     ];
 }

@@ -1,1 +1,1 @@
-Requires Dracula's Castle v2b. Load after DraculasCastle.esp, and before a Solitude overhaul. New game or save in progress. ESL plugin and small scripts, no asset. Dracula's Castle Fix recommended.
+Loot the tome from either vampire opposite Solitude's docks or craft it to start the quest to meet Leo Belmont. Requires Dracula's Castle v2b. Load after DraculasCastle.esp and before a Solitude overhaul. Replace the previous version when updating.

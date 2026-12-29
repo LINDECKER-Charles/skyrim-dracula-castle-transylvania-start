@@ -86,6 +86,38 @@ public class VerificationTests
     }
 
     [Fact]
+    public void Patrol_without_topic_data_is_rejected()
+    {
+        var s = new Synthetic();
+        var marker = new PlacedObject(new Mutagen.Bethesda.Plugins.FormKey(s.Patch.ModKey, 0x800), SkyrimRelease.SkyrimSE)
+        {
+            Patrol = new Patrol { IdleTime = 3 },
+        };
+        var cell = new Cell(new Mutagen.Bethesda.Plugins.FormKey(s.Patch.ModKey, 0x801), SkyrimRelease.SkyrimSE);
+        cell.Persistent.Add(marker);
+        s.Patch.Cells.Records.Add(new CellBlock { BlockNumber = 0, SubBlocks = [new CellSubBlock { BlockNumber = 0, Cells = [cell] }] });
+
+        Assert.Contains(Verify(s).Problems, p => p.Contains("PDTO", StringComparison.Ordinal));
+
+        marker.Patrol.Topics.Add(new TopicReference());
+        Assert.DoesNotContain(Verify(s).Problems, p => p.Contains("PDTO", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Quest_alias_without_flags_is_rejected()
+    {
+        var s = new Synthetic();
+        var quest = s.Patch.Quests.AddNew("DCT_Quest");
+        var alias = new QuestAlias { Name = "Player", Type = QuestAlias.TypeEnum.Reference };
+        quest.Aliases.Add(alias);
+
+        Assert.Contains(Verify(s).Problems, p => p.Contains("FNAM", StringComparison.Ordinal));
+
+        alias.Flags = default(QuestAlias.Flag);
+        Assert.DoesNotContain(Verify(s).Problems, p => p.Contains("FNAM", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void New_record_must_sit_in_esl_range()
     {
         var s = new Synthetic();

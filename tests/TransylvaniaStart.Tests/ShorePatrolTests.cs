@@ -44,7 +44,8 @@ public class ShorePatrolTests
             {
                 var marker = Assert.IsType<PlacedObject>(placed[squad.Markers[i]]);
                 Assert.Equal(PatrolIdleMarker, marker.Base.FormKey);
-                Assert.NotNull(marker.Patrol);
+                var topic = Assert.IsType<TopicReference>(Assert.Single(marker.Patrol!.Topics));
+                Assert.True(topic.Reference.IsNull);
                 Assert.Equal(squad.Markers[(i + 1) % squad.Markers.Count], Assert.Single(marker.LinkedReferences).Reference.FormKey);
             }
         }

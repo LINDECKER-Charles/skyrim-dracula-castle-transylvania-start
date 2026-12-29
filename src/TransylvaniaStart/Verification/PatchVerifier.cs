@@ -14,7 +14,8 @@ internal sealed record VerificationReport(IReadOnlyList<string> Problems, int Re
 
 /// <summary>
 /// Reads the built plugin back and checks it against its contract: masters, ESL flag, header version, origin and
-/// FormID range of every record, no ITM override, and each override changes exactly the fields its change declares
+/// FormID range of every record, the subrecords the game expects (<see cref="EngineShape"/>), no ITM override, and each
+/// override changes exactly the fields its change declares
 /// (container records carried by an override, CELL / WRLD / DIAL, must keep their own fields unchanged).
 /// </summary>
 internal static class PatchVerifier
@@ -45,6 +46,7 @@ internal static class PatchVerifier
         var overrides = records.Where(r => r.FormKey.ModKey != patch.ModKey).ToList();
 
         CheckMasters(patch, loadOrder, original, records, problems);
+        problems.AddRange(EngineShape.Find(records).Select(f => $"{Describe(f.Record)} : {f.Problem}."));
 
         foreach (var record in newRecords.Where(r => !EslRange.Contains(r.FormKey.ID)))
         {

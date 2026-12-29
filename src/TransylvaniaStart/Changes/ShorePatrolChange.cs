@@ -47,7 +47,8 @@ internal sealed class ShorePatrolChange : IChange
                 var heading = MathF.Atan2(destination.X - point.X, destination.Y - point.Y);
                 var marker = PlacedReferences.Marker(squad.Markers[i], $"{prefix}Stop{i + 1}", Ground(surface, point), heading);
                 marker.Base = PatrolIdleMarker.ToNullableLink<IPlaceableObjectGetter>();
-                marker.Patrol = new Patrol { IdleTime = 3 };
+                // The topic data closes the patrol block: the Creation Kit always writes one, empty if need be (EngineShape).
+                marker.Patrol = new Patrol { IdleTime = 3, Topics = [new TopicReference()] };
                 marker.LinkedReferences.Add(Link(squad.Markers[next]));
                 PlacedReferences.AddPersistent(context, Forms.Tamriel, marker);
             }

@@ -14,6 +14,7 @@ public class PassageQuestTests
         Assert.True(quest.Flags.HasFlag(Quest.Flag.StartGameEnabled));
         var player = Assert.Single(quest.Aliases);
         Assert.Equal(Forms.PlayerRef, player.ForcedReference.FormKey);
+        Assert.NotNull(player.Flags);
         var alias = Assert.Single(quest.VirtualMachineAdapter!.Aliases);
         Assert.Equal(quest.FormKey, alias.Property.Object.FormKey);
         Assert.Equal((int)player.ID, alias.Property.Alias);

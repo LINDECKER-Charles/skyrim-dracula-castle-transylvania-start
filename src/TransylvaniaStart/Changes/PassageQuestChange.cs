@@ -88,6 +88,8 @@ internal sealed class PassageQuestChange : IChange
         {
             Name = "Player",
             Type = QuestAlias.TypeEnum.Reference,
+            // Explicit, so that FNAM is written as the Creation Kit does for every alias (EngineShape).
+            Flags = default(QuestAlias.Flag),
             ForcedReference = Forms.PlayerRef.ToNullableLink<IPlacedGetter>(),
         });
         quest.VirtualMachineAdapter = new QuestAdapter

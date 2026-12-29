@@ -118,6 +118,9 @@ should be gone: the Count dead for a copy, the castle in Transylvania for an ori
 - an arrival point or an actor that is not on a walkable triangle of its navmesh;
 - a shore marker outside Tamriel or under the sea, a return stone on the way of the actors or far from the arrival;
 - a misplaced patrol, a broken link between a hound, its leader or a patrol stop, or an incorrect tome count;
+- a patrol without topic data (`PDTO`) or a quest alias without flags (`FNAM`). The Creation Kit always writes both,
+  even empty, and Mutagen omits them when unset. xEdit accepts both shapes, but the game does not: the patrol stops
+  of 1.3.0 kept it on the loading screen before the main menu (`EngineShape`);
 - anything of the castle still active near Solitude, before or after the Count's death (exceptions are listed with
   their reason in `SolitudeLeftovers.Kept`);
 - an override that changes a field its change does not declare, or changes nothing (ITM);

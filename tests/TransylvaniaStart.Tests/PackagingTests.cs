@@ -69,6 +69,18 @@ public class PackagingTests
     }
 
     [Fact]
+    public void Package_refuses_a_script_of_another_mod()
+    {
+        using var temp = new TempDirectory();
+        var workspace = Repo(temp);
+        temp.File("stub", "repo", "dist", Workspace.ModName, "Scripts", "SKI_ConfigBase.pex");
+
+        var ex = Assert.Throws<PatcherException>(() => ReleasePackager.Package(workspace, "1.0.0"));
+
+        Assert.Contains("Scripts/SKI_ConfigBase.pex", ex.Message);
+    }
+
+    [Fact]
     public void Package_fails_when_the_plugin_is_missing()
     {
         using var temp = new TempDirectory();

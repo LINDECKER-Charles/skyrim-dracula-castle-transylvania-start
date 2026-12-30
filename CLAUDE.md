@@ -12,7 +12,8 @@ qui exige `DraculasCastle.esp`, plus des scripts Papyrus (`DCT_*`), livrés comm
   `Dracula's Castle - Transylvania Start` de `mods/`, jamais activé d'office.
 - `work/` (gitignoré) contient les copies locales : plugin d'origine, sources vanilla, scènes des rendus.
 - Aucun enregistrement `LAND`, `NAVM` ou `NAVI`, aucun script `HO20_*` modifié, pas de SKSE, pas de dépendance à
-  Dracula's Castle Fix.
+  Dracula's Castle Fix. SkyUI reste facultatif : seul `DCT_Menu` l'étend, sur sa propre quête, compilé contre
+  `src/Papyrus/Stubs/`, jamais livré.
 - Une modification = un `IChange` enregistré dans `ChangeCatalog`, qui déclare les champs qu'il touche, et sa ligne dans
   `docs/DESIGN.md`. `verify` refuse tout le reste, ITM compris.
 - `EncounterTable` est en ajout seul : ses FormIDs vivent dans les sauvegardes. Même règle pour `NewForms`.

@@ -7,13 +7,16 @@ internal sealed class SolitudeCleanupChange : IChange
 
     public string Title => "références oubliées près de Solitude éteintes avec le château";
 
-    public IReadOnlyList<ExpectedChange> Expected { get; } = [.. SolitudeLeftovers.All.Select(k => new ExpectedChange(k, "EnableParent"))];
+    public IReadOnlyList<ExpectedChange> Expected { get; } = [.. SolitudeLeftovers.All.Append(Forms.FirstChainSolitude).Select(k => new ExpectedChange(k, "EnableParent"))];
 
     public void Apply(PatchContext context)
     {
         foreach (var key in SolitudeLeftovers.All)
         {
-            Overrides.SwitchOff(context, key);
+            Overrides.FollowSolitudeCastle(context, key);
         }
+
+        // The lever unlocks the front door and shows the second chain, as the first one does once pulled.
+        Overrides.SwitchOff(context, Forms.FirstChainSolitude);
     }
 }

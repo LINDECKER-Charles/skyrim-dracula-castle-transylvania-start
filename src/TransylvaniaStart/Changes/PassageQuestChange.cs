@@ -78,32 +78,12 @@ internal sealed class PassageQuestChange : IChange
     // The setup quest has already stopped in existing saves. A separate player alias receives inventory events.
     private static Quest Listener()
     {
-        var quest = new Quest(NewForms.TomeListener, SkyrimRelease.SkyrimSE)
-        {
-            EditorID = "DCT_TomeListener",
-            Flags = Quest.Flag.StartGameEnabled | Quest.Flag.RunOnce,
-            NextAliasID = 1,
-        };
-        quest.Aliases.Add(new QuestAlias
-        {
-            Name = "Player",
-            Type = QuestAlias.TypeEnum.Reference,
-            // Explicit, so that FNAM is written as the Creation Kit does for every alias (EngineShape).
-            Flags = default(QuestAlias.Flag),
-            ForcedReference = Forms.PlayerRef.ToNullableLink<IPlacedGetter>(),
-        });
-        quest.VirtualMachineAdapter = new QuestAdapter
-        {
-            Aliases =
-            [
-                new QuestFragmentAlias
-                {
-                    Property = new ScriptObjectProperty { Object = quest.ToLink(), Alias = 0, Name = string.Empty },
-                    Scripts = [Scripts.Entry("DCT_TomeListener", ("Tome", NewForms.PassageTome),
-                        ("Passage", NewForms.PassageSpell), ("Story", Forms.LeoQuest))],
-                },
-            ],
-        };
+        var quest = PlayerQuest.Create(NewForms.TomeListener, "DCT_TomeListener", Scripts.Entry(
+            "DCT_TomeListener",
+            ("Tome", NewForms.PassageTome),
+            ("Passage", NewForms.PassageSpell),
+            ("Story", Forms.LeoQuest)));
+        quest.Flags |= Quest.Flag.RunOnce;
         return quest;
     }
 }

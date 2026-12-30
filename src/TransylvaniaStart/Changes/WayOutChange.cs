@@ -64,7 +64,9 @@ internal sealed class WayOutChange : IChange
         effect.VirtualMachineAdapter = Scripts.Attach(Scripts.Entry(
             "DCT_TeleportEffectScript",
             ("CastleMarker", Forms.TransylvaniaFrontMarker),
-            ("ShoreMarker", NewForms.ShoreMarker)));
+            ("ShoreMarker", NewForms.ShoreMarker),
+            ("SolitudeCastleMarker", Forms.SolitudeCastleMarker),
+            ("SolitudeFrontMarker", NewForms.SolitudeFrontMarker)));
         effect.Description = "Teleports you to Castle Dracula or, from there, to the shore of Solitude.";
     }
 

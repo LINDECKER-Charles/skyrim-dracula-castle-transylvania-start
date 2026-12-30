@@ -21,5 +21,8 @@ internal static class ChangeCatalog
         new SetupQuestChange(),
         new PassageQuestChange(),
         new ShorePatrolChange(),
+        new SolitudeDoorsChange(),
+        new CastleLeverChange(),
+        new MenuChange(),
     ];
 }

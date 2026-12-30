@@ -26,7 +26,7 @@ internal sealed class TerraceShortcutChange : IChange
         var stairs = Copy(context, Forms.TerraceStairs, NewForms.TerraceStairs);
         stairs.EditorID = "DCT_TerraceStairs";
         Overrides.SetInitiallyDisabled(stairs, false);
-        stairs.EnableParent = new EnableParent { Reference = Forms.CountDeathMarker.ToLink<IPlacedGetter>() };
+        stairs.EnableParent = Overrides.Parent(Forms.CountDeathMarker);
         Overrides.Require(stairs.LinkedReferences.Count == 1, Id, "l'escalier est lié à la seule trappe");
         stairs.LinkedReferences[0].Reference = NewForms.TerraceTrapdoor.ToLink<IPlacedGetter>();
         PlacedReferences.AddPersistent(context, stairs);

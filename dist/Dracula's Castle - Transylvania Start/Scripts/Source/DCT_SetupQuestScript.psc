@@ -1,5 +1,6 @@
 Scriptname DCT_SetupQuestScript extends Quest
-{Dracula's Castle - Transylvania Start: runs once, when the plugin first loads.}
+{Dracula's Castle - Transylvania Start: runs once, when the plugin first loads. DCT_CastleLever still calls MoveCastle
+afterwards: a stopped quest keeps its script and its properties.}
 
 ObjectReference Property CastleTransportMarker Auto
 {Enable parent of the Solitude castle.}
@@ -20,23 +21,39 @@ Event OnInit()
 EndEvent
 
 Event OnUpdate()
-	MoveCastle()
+	MoveCastle(False)
 	MoveLeo()
 	Stop()
 EndEvent
 
-; The plugin already sets this state. Only a save where the original scripts recorded another one needs it.
-Function MoveCastle()
-	If TowerDoorSolitude.IsEnabled()
-		TowerDoorTransylvania.Enable()
-		TowerDoorSolitude.Disable()
+; On the first load, the plugin already sets the Transylvania state: only a save where the original scripts recorded
+; another one needs this. Everything else follows CastleTransportMarker, its enable parent.
+Function MoveCastle(Bool abToSolitude)
+	If abToSolitude
+		ReplaceTowerDoor(TowerDoorTransylvania, TowerDoorSolitude)
+		Replace(InsideDoorTransylvania, InsideDoorSolitude)
+		Replace(CountDoorTransylvania, CountDoorSolitude)
+		SolitudeDoorbell.Enable()
+		CastleTransportMarker.Enable()
+	Else
+		ReplaceTowerDoor(TowerDoorSolitude, TowerDoorTransylvania)
+		Replace(InsideDoorSolitude, InsideDoorTransylvania)
+		Replace(CountDoorSolitude, CountDoorTransylvania)
+		SolitudeDoorbell.Disable()
+		CastleTransportMarker.Disable()
 	EndIf
-	InsideDoorSolitude.Disable()
-	InsideDoorTransylvania.Enable()
-	CountDoorSolitude.Disable()
-	CountDoorTransylvania.Enable()
-	SolitudeDoorbell.Disable()
-	CastleTransportMarker.Disable()
+EndFunction
+
+Function Replace(ObjectReference akGone, ObjectReference akShown)
+	akGone.Disable()
+	akShown.Enable()
+EndFunction
+
+; While the secret wall is closed, both doors stay hidden: opening it shows the right one.
+Function ReplaceTowerDoor(ObjectReference akGone, ObjectReference akShown)
+	If akGone.IsEnabled()
+		Replace(akGone, akShown)
+	EndIf
 EndFunction
 
 ; From stage 5 on, Leo has met the player: his packages place him.

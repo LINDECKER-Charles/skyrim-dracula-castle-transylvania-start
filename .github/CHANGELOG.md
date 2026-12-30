@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-30
+
+### Added
+
+- Once the final boss is dead, the lever of the entrance hall sends the castle to the shore of Solitude. Pull it again
+  to bring the castle back to Transylvania. Every tower door follows, the two friendly guards too, and the outside
+  enemies stay away.
+- *Castle lever*, in the SkyUI menu (MCM, optional) or with the global `DCT_LeverEnabled`, on by default. Off, the
+  castle cannot leave Transylvania. If it is at Solitude, the lever still brings it back.
+
+### Changed
+
+- *Passage to Transylvania* and *Teleport: Castle Dracula* lead to the castle wherever it stands.
+
 ## [1.3.1] - 2026-12-29
 
 ### Fixed
@@ -74,6 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The enemies of the bridges, their triggers, the two friendly guards and Leo Belmont are in Transylvania.
 - A small statue named *Stairs* on the Count's terrace leads down to the hall once he is dead.
 
+[1.4.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.4.0
 [1.3.1]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.3.1
 [1.3.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.3.0
 [1.2.0]: https://github.com/LINDECKER-Charles/skyrim-dracula-castle-transylvania-start/releases/tag/v1.2.0

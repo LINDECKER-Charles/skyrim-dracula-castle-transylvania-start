@@ -1,7 +1,7 @@
 # Design notes
 
 What the plugin changes, why, and how the generator proves it. FormIDs are object IDs: `4FE88B` is `xx4FE88B` of
-`DraculasCastle.esp`. The add-on assigns fixed IDs in the ranges `0x800–0x835` and `0x900–0x926`.
+`DraculasCastle.esp`. The add-on assigns fixed IDs in the ranges `0x800–0x84C` and `0x900–0x926`.
 
 ## The original mechanism
 
@@ -25,11 +25,11 @@ Each one is a class of `src/TransylvaniaStart/Changes/`, applied in this order b
 
 | Id | What it does |
 |---|---|
-| `initial-state` | The marker `4FE88B` and the Solitude interior doors start disabled, the Transylvania ones enabled. The lever that moves the castle is off: it would bring it back over Solitude. |
+| `initial-state` | The marker `4FE88B` and the Solitude interior doors start disabled, the Transylvania ones enabled. The original lever is off for good, `castle-lever` replaces it. |
 | `tower-doors` | 13 outside doors get their destination, both ways, so the climb goes through the same towers in the same order as at Solitude. |
 | `terrace-shortcut` | A small statue named *Stairs*, by the tower door of the Count's terrace, leads down to the hall through a hidden trapdoor. It appears when the Count dies, and replaces the shortcut of the original. |
-| `encounters` | 19 outside enemies and 3 triggers are copied to the same place of the Transylvania castle. The originals follow the marker. Each enemy leaves by itself if it shows up when it should be gone, see [Enemies](#enemies-of-the-outside). |
-| `solitude-cleanup` | 25 other references near Solitude (collision, spiders, effects, rock, chain, stairs, guards) follow the marker too. |
+| `encounters` | 19 outside enemies and 3 triggers are copied to the same place of the Transylvania castle. The originals are off for good. Each enemy leaves by itself if it shows up when it should be gone, see [Enemies](#enemies-of-the-outside). |
+| `solitude-cleanup` | 24 other references near Solitude (collision, spiders, effects, rock, stairs, guards) follow the marker too. The chain that opens the front door the first time is off for good. |
 | `castle-guards` | The two friendly guards stand at the Transylvania entrance once the Count is dead. |
 | `leo` | Leo waits at the front door in Transylvania. A script takes him through the trips he cannot walk. |
 | `passage-spell` | The tome, its forge recipe, and the power it teaches. |
@@ -37,6 +37,9 @@ Each one is a class of `src/TransylvaniaStart/Changes/`, applied in this order b
 | `setup-quest` | Runs once: moves Leo, and brings an existing save to the same state. |
 | `passage-quest` | A player inventory event opens the first objective of Leo's original quest. Either answer at the gate completes it. |
 | `shore-patrols` | Two vampires patrol the former castle site with two death hounds each. Only their leaders carry the tome. |
+| `solitude-doors` | 13 interior doors get a twin that leads to the Solitude castle, for when it is there. See [Back to Solitude](#back-to-solitude). |
+| `castle-lever` | Once the Count is dead, the lever of the entrance hall sends the castle to Solitude, and back. |
+| `menu` | A page in the menu of SkyUI (MCM), with the setting of the lever. |
 
 ### The patrols and Leo's introduction
 
@@ -84,11 +87,40 @@ A player who comes with the spell of the original, or who finished the castle be
 
 None of them depends on the one-shot setup quest, so they work whenever the plugin is added.
 
+### Back to Solitude
+
+Once the Count is dead, the lever of the entrance hall (`81C`) moves the castle to the shore of Solitude. A second pull
+brings it back. It stands where the original one did, with the same look, but runs `DCT_CastleLever`: the script of the
+original does not know the setting, and its way back to Transylvania would remove the two guards for good. Until the
+Count dies, the original shows a lever that does nothing. Like those two, `81C` is a temporary reference: the game
+creates it with the hall, in the current state of its enable parent, so it also appears on a save where the Count was
+already dead. A persistent one is created at startup, before the save is read.
+
+- **Doors.** A door has one destination, and Papyrus cannot change it. `tower-doors` gives 12 interior doors of the
+  towers to Transylvania, `terrace-shortcut` a 13th. Each one has a twin in the same place that leads to Solitude. The
+  marker `4FE88B` is the enable parent of both, reversed for the first: exactly one is there at any time. The three
+  others have two versions in the original, which `DCT_SetupQuestScript.MoveCastle` switches.
+- **What does not come back.** The 19 outside enemies and the 3 triggers of Solitude are tied to a marker that nothing
+  enables (`81D`): the Count is dead, and their copies did their part in Transylvania. The menu of the original that
+  brings the enemies back therefore leaves the outside empty while the castle is at Solitude.
+- **The front door** of Solitude is locked in the original until the player pulls a chain. Here they came in through
+  Transylvania: the lever unlocks the door and shows the second chain, as the first one does.
+- **Travel.** The tome and the spell of the original follow the castle. The shore marker is under the castle while it is
+  there: the way out is then the front door (`81E`). When the castle moves, the lever also brings the return point of the
+  tome to safety if it is on the site: it would end up under the castle, or in mid-air where it stood.
+- **Bringing the enemies back** with the menu of the original undoes the Count's death: this lever goes away, and the one
+  that does nothing takes its place, until the same menu sends the enemies away again.
+- **The patrols** stay: their stops are on a navmesh the author made with the castle in place.
+
+**Option.** *Castle lever*, on by default, in the *Transylvania Start* page of the SkyUI menu. Off, the castle cannot
+leave Transylvania, but the lever still brings it back from Solitude: the setting never strands it there. SkyUI is
+optional: without it, enter `set DCT_LeverEnabled to 0` in the console.
+
 ### Enemies of the outside
 
 The enable parent of an enemy is not enough: when its cell resets, the game can turn it back on although its parent says
 otherwise. The 19 copies and the 19 originals carry `DCT_CastleEnemy`. Whenever one is loaded, it checks whether it
-should be gone: the Count dead for a copy, the castle in Transylvania for an original. If so, it leaves for a closed cell.
+should be gone: the Count dead for either, or the castle in Transylvania for an original. If so, it leaves for a closed cell.
 
 ### What is left alone
 
@@ -107,6 +139,7 @@ should be gone: the Count dead for a copy, the castle in Transylvania for an ori
   overhaul it is meant to help. **Load the Solitude overhaul after both plugins**: its landscape and its navmeshes
   win. An overhaul flagged as a master (ESM) always loads earlier, and cannot win this way.
 - The newly wired doors have no door triangle on their navmesh: an actor does not find its way through them alone.
+  The same goes for the twins of `solitude-doors`.
 - The painting that sends the player to a random place can still pick the spot above the Solitude site, as the original
   does once its castle has moved.
 
@@ -123,8 +156,11 @@ should be gone: the Count dead for a copy, the castle in Transylvania for an ori
   of 1.3.0 kept it on the loading screen before the main menu (`EngineShape`);
 - anything of the castle still active near Solitude, before or after the Count's death (exceptions are listed with
   their reason in `SolitudeLeftovers.Kept`);
+- once the lever has sent the castle back to Solitude: one of its 15 outside doors missing, a door that leads to
+  Transylvania or does not lead back, an enemy or a trigger back with it;
+- a lever before the Count's death, two of them after, or the original one at any time;
 - an override that changes a field its change does not declare, or changes nothing (ITM);
-- a missing or outdated compiled script, a wrong master, a FormID outside `0x800`-`0xFFF`.
+- a missing or outdated compiled script, a script of another mod in the folder, a wrong master, a FormID outside `0x800`-`0xFFF`.
 
 ## In-game checks
 
@@ -151,3 +187,11 @@ On a new game, or with `coc` from the main menu. `xx` is the index of `DraculasC
 8. **Original spell.** `player.addspell xx1DE945`. In Skyrim, it leads to the front door; there, and inside the castle, to
    the shore. Try it on a save where the Count is dead before the plugin is added.
 9. **Enemies.** With the Count dead, spend 31 days elsewhere, then go through the bridges again: nobody attacks.
+10. **Lever.** With the Count dead, pull the lever of the entrance hall. At Solitude: go out by the front door and come back
+    in, then through the six bridges both ways: no door leads to Transylvania, nobody attacks, the two guards are there.
+    Use the tome and the original spell from outside and from inside. Use the tome on the shore before the lever, and on
+    a bridge at Solitude before the way back: the return must end in front of the door, then on the shore. Pull the
+    lever again: the same tour in Transylvania, guards included. Do it all on a save made with 1.3.1 after the Count's
+    death: the lever must be there, alone.
+11. **Option.** Untick *Castle lever* with the castle in Transylvania: the lever says that it is off. Untick it with the
+    castle at Solitude: the lever still brings it back. Start once without SkyUI: the lever works.

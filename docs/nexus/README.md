@@ -17,6 +17,7 @@ se mettent à jour à la main.
 | Description du fichier (255 caractères au plus) | [`file-description.txt`](file-description.txt) |
 | Prérequis | Dracula's Castle, mod `53976`, version `2b` |
 | Prérequis facultatif | Dracula's Castle Fix, mod `204680` : corrige des bugs du mod d'origine que cette extension ne touche pas |
+| Non déclaré | SkyUI, mod `12604` : facultatif, seulement pour la page d'options (MCM). La description le nomme |
 | Mode des prérequis | *Mod requirements (legacy)*, une note par mod : le mode *File-to-file* rend tout prérequis obligatoire |
 | Contenu adulte | non |
 | Langue | English |

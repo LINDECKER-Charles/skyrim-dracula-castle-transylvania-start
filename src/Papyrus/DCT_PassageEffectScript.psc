@@ -6,6 +6,8 @@ ObjectReference Property ReturnMarker Auto
 {Dropped where the player leaves from. Still in Transylvania: never used.}
 ObjectReference Property FallbackMarker Auto
 {Way back for a player who did not come with this power.}
+ObjectReference Property SolitudeFrontMarker Auto
+{Way in, and way back, while the castle is at Solitude: FallbackMarker is then under it.}
 Message Property CombatMessage Auto
 
 Event OnEffectStart(Actor akTarget, Actor akCaster)
@@ -18,11 +20,18 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
 		Return
 	EndIf
 
-	ObjectReference destination = CastleMarker
+	ObjectReference entrance = CastleMarker
+	ObjectReference fallback = FallbackMarker
+	If DCT_Travel.IsCastleAtSolitude()
+		entrance = SolitudeFrontMarker
+		fallback = SolitudeFrontMarker
+	EndIf
+
+	ObjectReference destination = entrance
 	If !DCT_Travel.IsAtCastle(player)
 		ReturnMarker.MoveTo(player)
 	ElseIf ReturnMarker.GetWorldSpace() == DCT_Travel.GetTransylvania()
-		destination = FallbackMarker
+		destination = fallback
 	Else
 		destination = ReturnMarker
 	EndIf

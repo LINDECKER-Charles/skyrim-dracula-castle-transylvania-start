@@ -21,6 +21,9 @@ Téléchargement : `DraculasCastleTransylvaniaStart-<version>.zip`, dans les
 - **Un aller-retour** : le tome enseigne *Passage to Transylvania*, un pouvoir mineur gratuit.
 - **Jamais coincé en Transylvanie** : une pierre devant le château, et le sort de téléportation donné après le boss final,
   ramènent sur la rive de Solitude. Aucun des deux n'a besoin du tome.
+- **Renvoyer le château, si vous le souhaitez** : une fois le boss final mort, le levier du hall d'entrée l'envoie sur la
+  rive de Solitude, sans ses ennemis extérieurs. Actionnez-le à nouveau pour le ramener. Avec SkyUI, une option (MCM)
+  désactive ce choix.
 - Sans SKSE. Plugin flaggé ESL, quelques petits scripts, aucun asset ni script du mod d'origine.
 - Fonctionne avec ou sans [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680), dans
   n'importe quel ordre.
@@ -71,6 +74,15 @@ toujours au château.
 ![Illustration : Leo Belmont attend près de la porte d'entrée.](docs/images/leo.jpg)
 *Illustration : Leo Belmont attend près de la porte d'entrée.*
 
+## Déplacer le château
+
+Une fois le Comte mort, actionnez le levier du hall d'entrée : le château part sur la rive de Solitude, et toutes les
+portes des tours suivent. Le tome et le sort y conduisent. Actionnez-le à nouveau pour le ramener en Transylvanie.
+
+*Castle lever*, dans la page *Transylvania Start* du menu de SkyUI (MCM), est cochée par défaut. Décochez-la si vous
+utilisez une refonte de Solitude et ne voulez jamais y voir le château : le levier ne sert alors plus qu'à le ramener.
+SkyUI est facultatif : sans lui, entrez `set DCT_LeverEnabled to 0` dans la console.
+
 ## Installation
 
 1. Installez [Dracula's Castle](https://www.nexusmods.com/skyrimspecialedition/mods/53976) v2b.
@@ -109,7 +121,7 @@ elle peut demander son propre patch.
 ## Limites
 
 - Les portes de tours nouvellement reliées n'ont pas de lien sur les navmeshes : un personnage ne trouve pas seul son
-  chemin au travers.
+  chemin au travers. De même pour celles du château une fois renvoyé à Solitude.
 - Prévu pour Dracula's Castle **v2b** uniquement. La génération échoue si les données diffèrent.
 
 Chaque modification, sa raison et son contrôle en jeu : [docs/DESIGN.md](docs/DESIGN.md) (en anglais).

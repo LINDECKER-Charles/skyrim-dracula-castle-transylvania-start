@@ -54,6 +54,14 @@ internal static class DoorTable
 
     public static IReadOnlyList<CastleDoor> All { get; } = [Front, CountsQuarters, .. ToWire];
 
+    /// <summary>
+    /// Doors of the Solitude castle whose interior door leads to Transylvania in this plugin: each needs an interior door
+    /// of its own. The three others have one in the original. Order fixes the FormKeys (<see cref="NewForms.SolitudeDoor"/>):
+    /// append only.
+    /// </summary>
+    public static IReadOnlyList<(FormKey Solitude, FormKey Interior)> Shared { get; } =
+        [.. ToWire.Where(d => d != Hall).Select(d => (d.Solitude, d.Interior)), (Forms.TerraceTrapdoor, Forms.HallTrapdoor)];
+
     private static CastleDoor Door(uint solitude, uint transylvania, uint interior) =>
         new(Forms.D(solitude), Forms.D(transylvania), Forms.D(interior));
 }

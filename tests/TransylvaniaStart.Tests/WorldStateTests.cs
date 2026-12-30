@@ -45,11 +45,24 @@ public class WorldStateTests
         Assert.False(IsEnabled(child, child.FormKey));
     }
 
-    private bool IsEnabled(PlacedObject placed, params FormKey[] enabledByScripts)
+    [Fact]
+    public void Script_disables_a_reference_but_not_a_child_of_an_enabled_marker()
     {
-        var cache = new ISkyrimModGetter[] { _mod }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
-        return new WorldState(cache, enabledByScripts.ToHashSet()).IsEnabled(placed);
+        var door = Add();
+        var marker = Add();
+        var child = Add(marker);
+        var state = State([], [door.FormKey, child.FormKey]);
+
+        Assert.False(state.IsEnabled(door));
+        Assert.True(state.IsEnabled(child));
     }
+
+    private bool IsEnabled(PlacedObject placed, params FormKey[] enabledByScripts) => State(enabledByScripts, []).IsEnabled(placed);
+
+    private WorldState State(IEnumerable<FormKey> enabledByScripts, IEnumerable<FormKey> disabledByScripts) => new(
+        new ISkyrimModGetter[] { _mod }.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>(),
+        enabledByScripts.ToHashSet(),
+        disabledByScripts.ToHashSet());
 
     private PlacedObject Add(PlacedObject? parent = null, bool opposite = false, bool disabled = false)
     {

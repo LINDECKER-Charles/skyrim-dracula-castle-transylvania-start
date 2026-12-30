@@ -25,10 +25,15 @@ internal static class Overrides
             ? placed.MajorRecordFlagsRaw | InitiallyDisabledFlag
             : placed.MajorRecordFlagsRaw & ~InitiallyDisabledFlag;
 
-    /// <summary>Ties a reference to the Solitude castle: off for good, even when a script enables it.</summary>
-    public static void SwitchOff(PatchContext context, FormKey key)
+    /// <summary>Ties a reference to the Solitude castle: it goes away and comes back with it.</summary>
+    public static void FollowSolitudeCastle(PatchContext context, FormKey key) => SetParent(context, key, Forms.CastleTransportMarker);
+
+    /// <summary>Ties a reference to a marker that nothing enables: off for good, even when a script enables it.</summary>
+    public static void SwitchOff(PatchContext context, FormKey key) => SetParent(context, key, NewForms.OffMarker);
+
+    private static void SetParent(PatchContext context, FormKey key, FormKey marker)
     {
-        var parent = new EnableParent { Reference = Forms.CastleTransportMarker.ToLink<IPlacedGetter>() };
+        var parent = Parent(marker);
         switch (Placed(context, key))
         {
             case IPlacedNpc npc:
@@ -41,6 +46,12 @@ internal static class Overrides
                 throw new PatcherException($"{key} : type de référence inattendu ({other.GetType().Name}).");
         }
     }
+
+    public static EnableParent Parent(FormKey marker, bool opposite = false) => new()
+    {
+        Reference = marker.ToLink<IPlacedGetter>(),
+        Flags = opposite ? EnableParent.Flag.SetEnableStateToOppositeOfParent : default,
+    };
 
     /// <summary>Fails the build when the data no longer matches what the audit established (other mod version).</summary>
     public static void Require(bool condition, string change, string expectation)

@@ -7,10 +7,14 @@ namespace TransylvaniaStart.Verification;
 
 /// <summary>
 /// Which references are enabled at a point of the game: initial flags and enable parents of the load order, plus the
-/// references that scripts have enabled by then.
+/// references that scripts have switched by then. A script has no effect on a reference with an enable parent, as in game.
 /// </summary>
-/// <param name="enabledByScripts">References a script called <c>Enable</c> on. No effect on one with an enable parent, as in game.</param>
-internal sealed class WorldState(ILinkCache<ISkyrimMod, ISkyrimModGetter> loadOrder, IReadOnlySet<FormKey> enabledByScripts)
+/// <param name="enabledByScripts">References a script called <c>Enable</c> on.</param>
+/// <param name="disabledByScripts">References a script called <c>Disable</c> on.</param>
+internal sealed class WorldState(
+    ILinkCache<ISkyrimMod, ISkyrimModGetter> loadOrder,
+    IReadOnlySet<FormKey> enabledByScripts,
+    IReadOnlySet<FormKey>? disabledByScripts = null)
 {
     private const int DeletedFlag = 0x20;
     private const int InitiallyDisabledFlag = 0x800;
@@ -27,7 +31,8 @@ internal sealed class WorldState(ILinkCache<ISkyrimMod, ISkyrimModGetter> loadOr
 
         if (placed.EnableParent() is not { } link || depth >= MaxParents || !loadOrder.TryResolve<IPlacedGetter>(link.Reference.FormKey, out var parent))
         {
-            return enabledByScripts.Contains(placed.FormKey) || (placed.MajorRecordFlagsRaw & InitiallyDisabledFlag) == 0;
+            return enabledByScripts.Contains(placed.FormKey)
+                || (disabledByScripts?.Contains(placed.FormKey) != true && (placed.MajorRecordFlagsRaw & InitiallyDisabledFlag) == 0);
         }
 
         return IsEnabled(parent, depth + 1) != link.Flags.HasFlag(Mutagen.Bethesda.Skyrim.EnableParent.Flag.SetEnableStateToOppositeOfParent);

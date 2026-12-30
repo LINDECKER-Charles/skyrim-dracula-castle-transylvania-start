@@ -11,13 +11,11 @@ public partial class WayOutTests
 
     /// <summary>These records are found by FormID: a wrong one compiles, and leaves the player where they are.</summary>
     [Fact]
-    public void The_travel_script_names_existing_records()
+    public void The_scripts_name_existing_records()
     {
-        var forms = FormFromFile().Matches(Source("DCT_Travel"))
-            .Select(m => (new FormKey(m.Groups[2].Value, Convert.ToUInt32(m.Groups[1].Value, 16)), m.Groups[3].Value));
-
         Assert.Equal(
             [
+                (Forms.CastleTransportMarker, "ObjectReference"),
                 (Forms.PortalSound, "Sound"),
                 (Forms.TeleportOutEffect, "VisualEffect"),
                 (Forms.TeleportInEffect, "VisualEffect"),
@@ -25,16 +23,22 @@ public partial class WayOutTests
                 (Forms.Transylvania, "WorldSpace"),
                 (Forms.CastleLocation, "Location"),
             ],
-            forms);
+            FormsNamedBy("DCT_Travel"));
+        Assert.Equal([(Forms.CountDeathMarker, "ObjectReference")], FormsNamedBy("DCT_CastleEnemy"));
     }
+
+    private static IEnumerable<(FormKey, string)> FormsNamedBy(string script) => FormFromFile().Matches(Source(script))
+        .Select(m => (new FormKey(m.Groups[2].Value, Convert.ToUInt32(m.Groups[1].Value, 16)), m.Groups[3].Value));
 
     /// <summary>A property that the script does not declare is dropped by the game without a word.</summary>
     [Theory]
     [InlineData("DCT_CastleEnemy", "Exile", "GoneWhenDisabled", "GoneWhenEnabled")]
-    [InlineData("DCT_TeleportEffectScript", "CastleMarker", "ShoreMarker")]
+    [InlineData("DCT_CastleLever", "LeverEnabled", "LeverOffMessage", "MoveSound", "ReturnMarker", "SetupQuest", "ShoreMarker", "SolitudeFrontDoor", "SolitudeFrontMarker", "ToSolitudeMessage", "ToTransylvaniaMessage")]
+    [InlineData("DCT_Menu", "LeverEnabled")]
+    [InlineData("DCT_TeleportEffectScript", "CastleMarker", "ShoreMarker", "SolitudeCastleMarker", "SolitudeFrontMarker")]
     [InlineData("DCT_ReturnStoneScript", "ShoreMarker")]
     [InlineData("DCT_TomeListener", "Passage", "Story", "Tome")]
-    [InlineData("DCT_PassageEffectScript", "CastleMarker", "CombatMessage", "FallbackMarker", "ReturnMarker")]
+    [InlineData("DCT_PassageEffectScript", "CastleMarker", "CombatMessage", "FallbackMarker", "ReturnMarker", "SolitudeFrontMarker")]
     public void The_scripts_declare_the_properties_that_the_plugin_fills(string script, params string[] properties) =>
         Assert.Equal(properties, Property().Matches(Source(script)).Select(m => m.Groups[1].Value).Order());
 

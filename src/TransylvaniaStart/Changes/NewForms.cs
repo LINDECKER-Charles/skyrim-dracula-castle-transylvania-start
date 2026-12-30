@@ -19,6 +19,12 @@ internal static class NewForms
     public static readonly FormKey CombatMessage = N(0x805);
     public static readonly FormKey ReturnStone = N(0x806);
     public static readonly FormKey TomeListener = N(0x807);
+    public static readonly FormKey LeverEnabled = N(0x808);
+    public static readonly FormKey MenuQuest = N(0x809);
+    public static readonly FormKey CastleLever = N(0x80A);
+    public static readonly FormKey ToSolitudeMessage = N(0x80B);
+    public static readonly FormKey ToTransylvaniaMessage = N(0x80C);
+    public static readonly FormKey LeverOffMessage = N(0x80D);
 
     public static readonly FormKey ReturnMarker = N(0x810);
     public static readonly FormKey LeoStartMarker = N(0x811);
@@ -32,9 +38,17 @@ internal static class NewForms
     public static readonly FormKey ReturnStoneRef = N(0x819);
     public static readonly FormKey ReturnStoneLight = N(0x81A);
     public static readonly FormKey EnemyExileMarker = N(0x81B);
+    public static readonly FormKey CastleLeverRef = N(0x81C);
+    public static readonly FormKey OffMarker = N(0x81D);
+    public static readonly FormKey SolitudeFrontMarker = N(0x81E);
 
     /// <summary>First ID of the Transylvania copies of the encounters (<see cref="EncounterTable"/>), in table order.</summary>
     public const uint FirstEncounter = 0x820;
 
     public static FormKey Encounter(int index) => N(FirstEncounter + (uint)index);
+
+    /// <summary>First ID of the interior doors to the Solitude castle (<see cref="DoorTable.Shared"/>), in table order.</summary>
+    public const uint FirstSolitudeDoor = 0x840;
+
+    public static FormKey SolitudeDoor(int index) => N(FirstSolitudeDoor + (uint)index);
 }

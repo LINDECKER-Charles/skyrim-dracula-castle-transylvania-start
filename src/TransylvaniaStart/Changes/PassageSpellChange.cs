@@ -26,13 +26,7 @@ internal sealed class PassageSpellChange : IChange
         var front = PlacedReferences.Object(context, Forms.TransylvaniaFrontMarker).Placement();
         PlacedReferences.AddPersistent(context, PlacedReferences.Marker(NewForms.ReturnMarker, "DCT_ReturnMarker", front.Position, front.Rotation.Z));
 
-        context.Patch.Messages.Add(new Message(NewForms.CombatMessage, SkyrimRelease.SkyrimSE)
-        {
-            EditorID = "DCT_CombatMessage",
-            Description = "You cannot open a passage while enemies are near.",
-            DisplayTime = 3,
-            INAM = new byte[4],
-        });
+        Notifications.Add(context, NewForms.CombatMessage, "DCT_CombatMessage", "You cannot open a passage while enemies are near.");
         context.Patch.MagicEffects.Add(Effect());
         context.Patch.Spells.Add(Spell());
         context.Patch.Books.Add(Tome());
@@ -53,6 +47,7 @@ internal sealed class PassageSpellChange : IChange
             ("CastleMarker", Forms.TransylvaniaFrontMarker),
             ("ReturnMarker", NewForms.ReturnMarker),
             ("FallbackMarker", NewForms.ShoreMarker),
+            ("SolitudeFrontMarker", NewForms.SolitudeFrontMarker),
             ("CombatMessage", NewForms.CombatMessage))),
     };
 

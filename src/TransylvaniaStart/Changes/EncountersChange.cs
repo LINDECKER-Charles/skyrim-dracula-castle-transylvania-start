@@ -6,8 +6,9 @@ using TransylvaniaStart.Geometry;
 namespace TransylvaniaStart.Changes;
 
 /// <summary>
-/// Copies the outside enemies and quest triggers to the Transylvania castle, then switches the Solitude ones off. Both
-/// carry <c>DCT_CastleEnemy</c>: the game can turn an enemy back on against its enable parent when its cell resets.
+/// Copies the outside enemies and quest triggers to the Transylvania castle, then switches the Solitude ones off for good:
+/// the castle only goes back there once the Count is dead, and they have no part to play then. Both carry
+/// <c>DCT_CastleEnemy</c>: the game can turn an enemy back on against its enable parent when its cell resets.
 /// </summary>
 internal sealed class EncountersChange : IChange
 {

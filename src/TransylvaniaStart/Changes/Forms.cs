@@ -28,6 +28,7 @@ internal static class Forms
     public static readonly FormKey TeleportInEffect = S(0x102730);
     public static readonly FormKey TeleportIdle = S(0x07DDAB);
     public static readonly FormKey BlueLight = S(0x0137D9);
+    public static readonly FormKey CastleMoveSound = S(0x10F722);
 
     /// <summary>XMarkerHeading by the entrance of the Winking Skeever.</summary>
     public static readonly FormKey WinkingSkeeverMarker = S(0x10C073);
@@ -49,11 +50,20 @@ internal static class Forms
     public static readonly FormKey CountDoorSolitude = D(0x28581B);
     public static readonly FormKey CountDoorTransylvania = D(0x574138);
 
-    // The lever that moves the castle
+    // The lever that moves the castle, and the one that does nothing, in its place until the Count is dead
+    public static readonly FormKey TransportLeverBase = D(0x4FE88D);
     public static readonly FormKey RealTransportLever = D(0x4FE88E);
     public static readonly FormKey FakeTransportLever = D(0x57923C);
 
+    /// <summary>Front door of the Solitude castle.</summary>
+    public static readonly FormKey FrontDoorSolitude = D(0x0CDDA8);
+
+    /// <summary>The chain that opens it the first time. <see cref="SolitudeDoorbell"/> then takes its place.</summary>
+    public static readonly FormKey FirstChainSolitude = D(0x187595);
+
     // Arrival points
+    /// <summary>HO20_CastleEntranceMarker: where the teleport spell leads while the castle is at Solitude.</summary>
+    public static readonly FormKey SolitudeCastleMarker = D(0x1E3A49);
     public static readonly FormKey TransylvaniaFrontMarker = D(0x4B1C17);
 
     /// <summary>Effect of the teleport spell given after the Count's death.</summary>

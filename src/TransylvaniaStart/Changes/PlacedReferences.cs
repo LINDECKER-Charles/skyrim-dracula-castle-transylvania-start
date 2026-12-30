@@ -72,6 +72,16 @@ internal static class PlacedReferences
         Cell(context, cell).Persistent.Add(placed);
     }
 
+    /// <summary>
+    /// For a reference whose enable parent may have changed before the plugin was added. The game creates it with its
+    /// cell, in the current state of the parent; a persistent one is created at startup, before the save is read.
+    /// </summary>
+    public static void AddTemporaryToCell(PatchContext context, FormKey cell, IPlaced placed)
+    {
+        placed.MajorRecordFlagsRaw &= ~PersistentFlag;
+        Cell(context, cell).Temporary.Add(placed);
+    }
+
     /// <summary>Adds to the Transylvania cell that contains the position.</summary>
     public static void AddTemporary(PatchContext context, IPlaced placed)
     {
@@ -81,6 +91,12 @@ internal static class PlacedReferences
             ?? throw new PatcherException($"Transylvanie : aucune cellule en {grid.X}, {grid.Y}.");
         Cell(context, cell.FormKey).Temporary.Add(placed);
     }
+
+    /// <summary>Cell of a reference, in the masters.</summary>
+    public static FormKey CellOf(PatchContext context, FormKey key) =>
+        context.LinkCache.ResolveContext<IPlaced, IPlacedGetter>(key).TryGetParent<ICellGetter>(out var cell)
+            ? cell.FormKey
+            : throw new PatcherException($"{key} : cellule introuvable.");
 
     public static IWorldspaceGetter TransylvaniaWorld(PatchContext context) =>
         context.LinkCache.Resolve<IWorldspaceGetter>(Forms.Transylvania);

@@ -154,6 +154,7 @@ internal sealed class Commands(Workspace workspace, CliArguments arguments)
 
         Log.Ok($"{report.RecordCount} record(s) : {report.OverrideCount} override(s), {report.NewRecordCount} nouveau(x) ; masters, ESL, en-tête, ITM, champs déclarés, scripts : conformes");
         Log.Ok($"château : {castle.Doors} portes actives appariées, {castle.Landings} arrivées et {castle.Actors} acteurs sur un sol praticable");
+        Log.Ok($"levier du hall : {castle.SolitudeDoors} portes actives appariées une fois le château revenu à Solitude, sans ses ennemis");
         Log.Ok("Solitude : château retiré avant et après la mort du Comte, deux patrouilles reliées, un tome par vampire");
         ReportLoadOrder(env);
         return 0;

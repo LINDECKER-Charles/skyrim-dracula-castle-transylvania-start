@@ -1,3 +1,4 @@
+using TransylvaniaStart.Papyrus;
 using TransylvaniaStart.Verification;
 
 namespace TransylvaniaStart.Tests;
@@ -58,5 +59,22 @@ public class ScriptVerifierTests
         using var temp = new TempDirectory();
 
         Assert.Equal(2, ScriptVerifier.Verify(Repo(temp, compiledSource: null, pex: false)).Count);
+    }
+
+    /// <summary>A stub in the mod folder would replace the script of SkyUI and break every menu of the player.</summary>
+    [Theory]
+    [InlineData("SKI_ConfigBase.pex")]
+    [InlineData("Source/SKI_ConfigBase.psc")]
+    public void A_stub_is_no_source_of_ours_and_is_refused_in_the_mod_folder(string shipped)
+    {
+        using var temp = new TempDirectory();
+        var workspace = Repo(temp);
+        temp.File("stub", "repo", "src", "Papyrus", "Stubs", "SKI_ConfigBase.psc");
+        Assert.Equal(["A.psc"], ScriptCompiler.SourceFiles(workspace).Select(Path.GetFileName));
+        Assert.Empty(ScriptVerifier.Verify(workspace));
+
+        temp.File("stub", "repo", "dist", Workspace.ModName, "Scripts", shipped);
+
+        Assert.Contains("SKI_ConfigBase", Assert.Single(ScriptVerifier.Verify(workspace)));
     }
 }

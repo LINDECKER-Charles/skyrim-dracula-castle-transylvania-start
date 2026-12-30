@@ -76,4 +76,4 @@ body:
       label: Checks
       options:
         - label: I loaded DraculasCastleTransylvaniaStart.esp after DraculasCastle.esp
-        - label: The castle is not already moved to Transylvania by its lever in this save
+        - label: My report says whether the castle stands in Transylvania or, after pulling its lever, at Solitude

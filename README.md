@@ -23,6 +23,8 @@ Download `DraculasCastleTransylvaniaStart-<version>.zip` from the
 - **A way in and out**: the tome teaches *Passage to Transylvania*, a lesser power without cost.
 - **Never stuck in Transylvania**: a stone in front of the castle, and the teleport spell given after the final boss, take
   you back to the shore of Solitude. Neither needs the tome.
+- **Send the castle back if you like**: once the final boss is dead, the lever of the entrance hall moves it to the shore
+  of Solitude, without its outside enemies. Pull it again to bring it back. With SkyUI, an option (MCM) turns this off.
 - No SKSE needed. ESL-flagged plugin, a few small scripts, no asset or script of the original mod.
 - Works with or without [Dracula's Castle Fix](https://www.nexusmods.com/skyrimspecialedition/mods/204680), in any order.
 
@@ -72,6 +74,15 @@ castle.
 ![Illustration: Leo Belmont waits by the front door.](docs/images/leo.jpg)
 *Illustration: Leo Belmont waits by the front door.*
 
+## Moving the castle
+
+Once the Count is dead, pull the lever of the entrance hall: the castle leaves for the shore of Solitude, and every tower
+door follows. The tome and the spell lead to it there. Another pull brings it back to Transylvania.
+
+*Castle lever*, in the *Transylvania Start* page of the SkyUI menu (MCM), is on by default. Turn it off if you use a
+Solitude overhaul and never want the castle there: the lever then only works to bring it back. SkyUI is optional: without
+it, enter `set DCT_LeverEnabled to 0` in the console.
+
 ## Installation
 
 1. Install [Dracula's Castle](https://www.nexusmods.com/skyrimspecialedition/mods/53976) v2b.
@@ -108,6 +119,7 @@ may need its own patch.
 ## Limitations
 
 - The newly connected tower doors have no link on the navmeshes: an actor does not find its way through them alone.
+  The same goes for the tower doors once the castle is back at Solitude.
 - Made for Dracula's Castle **v2b** only. The build fails if the data differs.
 
 Each change, its reason and its in-game check are in [docs/DESIGN.md](docs/DESIGN.md).

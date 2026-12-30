@@ -6,7 +6,8 @@ namespace TransylvaniaStart.Papyrus;
 
 /// <summary>
 /// Compiles <c>src/Papyrus/*.psc</c> into the dist mod folder with the Creation Kit compiler found in the game folder.
-/// Imports, in order: our sources, the original mod's <c>scripts/source</c>, the vanilla sources (staged by <c>stage</c>).
+/// Imports, in order: our sources, our stubs of other mods, the original mod's <c>scripts/source</c>, the vanilla sources
+/// (staged by <c>stage</c>).
 /// Nothing is compiled when there is no source.
 /// </summary>
 internal static class ScriptCompiler
@@ -17,6 +18,27 @@ internal static class ScriptCompiler
         Directory.Exists(workspace.PapyrusSourceDirectory)
             ? [.. Directory.EnumerateFiles(workspace.PapyrusSourceDirectory, "*.psc").Order(StringComparer.OrdinalIgnoreCase)]
             : [];
+
+    /// <summary>
+    /// Files of the built <c>Scripts/</c> folder that belong to none of our sources, relative to it and <c>/</c>-separated.
+    /// Shipped, a script of the game or of another mod would replace the real one: a stub of SkyUI would break every menu.
+    /// </summary>
+    public static IReadOnlyList<string> Foreign(Workspace workspace)
+    {
+        if (!Directory.Exists(workspace.ScriptsDirectory))
+        {
+            return [];
+        }
+
+        var ours = SourceFiles(workspace).Select(Path.GetFileNameWithoutExtension).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return
+        [
+            .. Directory.EnumerateFiles(workspace.ScriptsDirectory, "*", SearchOption.AllDirectories)
+                .Where(f => !ours.Contains(Path.GetFileNameWithoutExtension(f)))
+                .Select(f => Path.GetRelativePath(workspace.ScriptsDirectory, f).Replace(Path.DirectorySeparatorChar, '/'))
+                .Order(StringComparer.Ordinal),
+        ];
+    }
 
     /// <summary>Rebuilds <c>dist/.../Scripts/</c> (pex and Source/*.psc) from the sources.</summary>
     /// <returns>The compiled script file names.</returns>
@@ -38,7 +60,7 @@ internal static class ScriptCompiler
             throw new PatcherException($"{flags} absent : lancer d'abord la commande stage.");
         }
 
-        var imports = new List<string> { workspace.PapyrusSourceDirectory };
+        var imports = new List<string> { workspace.PapyrusSourceDirectory, workspace.PapyrusStubsDirectory };
         if (Directory.Exists(environment.Dracula.ScriptSourcesDirectory))
         {
             imports.Add(environment.Dracula.ScriptSourcesDirectory);
